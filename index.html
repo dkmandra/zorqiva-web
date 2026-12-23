@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorqiva Bot — Next-Gen Telegram Group Management & Growth Bot</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f2a44;
+      --primary: #3b82f6;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header { border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: rgba(11,15,25,0.92); backdrop-filter: blur(8px); z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: var(--primary); }
+    .nav-btn { background: var(--primary); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 56px 0 40px; }
+    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 14px 26px; border-radius: 10px; font-weight: 600; font-size: 1rem; }
+
+    /* Section Headings */
+    .section-title { text-align: center; margin: 52px 0 10px; font-size: 1.85rem; font-weight: 800; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 26px; font-size: 0.96rem; }
+
+    /* Comparison Table */
+    .comp-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; margin-bottom: 56px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; text-align: left; }
+    thead { background: #182238; }
+    th, td { padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+    th { font-weight: 700; color: #fff; }
+    th.highlight-col { background: rgba(59,130,246,0.2); color: #60a5fa; text-align: center; border-left: 1px solid rgba(59,130,246,0.35); border-right: 1px solid rgba(59,130,246,0.35); }
+    th.center, td.center { text-align: center; }
+    td.highlight-col { background: rgba(59,130,246,0.07); font-weight: 600; border-left: 1px solid rgba(59,130,246,0.2); border-right: 1px solid rgba(59,130,246,0.2); }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: var(--green); font-weight: 700; }
+    .pro-pill { display: inline-block; background: rgba(245,158,11,0.16); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .free-pill { display: inline-block; background: rgba(16,185,129,0.16); color: var(--green); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .no { color: var(--red); font-weight: 600; opacity: 0.85; }
+    .partial { color: var(--muted); font-size: 0.86rem; }
+
+    /* Filter Tabs */
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Feature Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 56px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: #334155; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .tag-free { background: rgba(16,185,129,0.15); color: var(--green); }
+    .tag-pro { background: rgba(245,158,11,0.15); color: var(--accent); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .cmd { display: inline-block; margin-top: 10px; background: #090d16; color: #93c5fd; padding: 3px 8px; border-radius: 5px; font-family: monospace; font-size: 0.82rem; }
+
+    /* Pricing */
+    .pricing-box { background: linear-gradient(145deg, #131a2a, #192338); border: 1px solid #2b3b5e; border-radius: 18px; padding: 32px; text-align: center; margin-bottom: 56px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .plan { background: #0d1320; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .plan h4 { color: var(--accent); font-size: 1.1rem; margin-bottom: 6px; }
+    .price { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">🛡️ Zorqiva<span>Bot</span></div>
+    <a href="https://t.me/Zorqiva_Bot?startgroup=true" class="nav-btn">+ Add to Group</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="badge">⚡ 24×7 Live • Rose-Style Controls + Pro Growth Suite</div>
+    <h1>Supercharge Your Telegram Group with <span>Zorqiva Bot</span></h1>
+    <p>Complete moderation, anti-spam protection, smart night mode, secret whispers, forced channel growth, automated giveaways, and instant Telegram Stars Pro upgrades.</p>
+    <div class="cta-group">
+      <a href="https://t.me/Zorqiva_Bot?startgroup=true" class="btn-primary">➕ Add Zorqiva to Group</a>
+      <a href="https://t.me/Zorqiva_Bot?start=help" class="btn-secondary">📚 Explore Commands</a>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <h2 class="section-title">⚔️ Zorqiva Bot vs Rose &amp; Group Help</h2>
+  <p class="section-sub">See why modern Telegram group owners are upgrading from traditional bots to Zorqiva Bot</p>
+
+  <div class="comp-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature / Capability</th>
+          <th class="highlight-col">🛡️ Zorqiva Bot</th>
+          <th class="center">🌹 Rose Bot</th>
+          <th class="center">🤖 Group Help / Others</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Moderation</strong> (Ban, Mute, Warns, Locks, Filters, Notes)</td>
+          <td class="center highlight-col"><span class="free-pill">✅ 100% Free</span></td>
+          <td class="center"><span class="yes">✅ Free</span></td>
+          <td class="center"><span class="yes">✅ Free</span></td>
+        </tr>
+        <tr>
+          <td><strong>Antiflood, AntiRaid, Log Channels, Reports &amp; Topics</strong></td>
+          <td class="center highlight-col"><span class="free-pill">✅ 100% Free</span></td>
+          <td class="center"><span class="yes">✅ Free</span></td>
+          <td class="center"><span class="partial">⚠️ Limited</span></td>
+        </tr>
+        <tr>
+          <td><strong>Smart Night Mode</strong> (Auto-lock chat during sleep hours)</td>
+          <td class="center highlight-col"><span class="free-pill">✅ Free</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="partial">⚠️ Basic</span></td>
+        </tr>
+        <tr>
+          <td><strong>Auto-Approve Join Requests + Welcome DM</strong></td>
+          <td class="center highlight-col"><span class="free-pill">✅ Free</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="partial">💎 Paid Only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Anti-Edit Link Trap</strong> (Deletes messages edited into links)</td>
+          <td class="center highlight-col"><span class="free-pill">✅ Built-in Free</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+        </tr>
+        <tr>
+          <td><strong>Secret Pop-Up Whispers &amp; Instant Translator</strong></td>
+          <td class="center highlight-col"><span class="free-pill">✅ Free (/whisper, /tr)</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Channel Force Join</strong> (Up to 5 channels simultaneously)</td>
+          <td class="center highlight-col"><span class="pro-pill">💎 Pro (1 Ch Free)</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="partial">💎 Paid Add-on</span></td>
+        </tr>
+        <tr>
+          <td><strong>Force Add Members &amp; Watch Video / Link Unlock Task</strong></td>
+          <td class="center highlight-col"><span class="pro-pill">💎 Pro Exclusive</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+        </tr>
+        <tr>
+          <td><strong>Fake Admin Impersonator Auto-Ban &amp; Hindi/English Anti-Gaali</strong></td>
+          <td class="center highlight-col"><span class="pro-pill">💎 Pro Exclusive</span></td>
+          <td class="center"><span class="no">❌ Manual Only</span></td>
+          <td class="center"><span class="no">❌ Manual Only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Automated Giveaways, VIP Expiry &amp; Keyword Lead Alerts</strong></td>
+          <td class="center highlight-col"><span class="pro-pill">💎 Pro Exclusive</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+          <td class="center"><span class="no">❌ Not Available</span></td>
+        </tr>
+        <tr>
+          <td><strong>How to Unlock Pro Features</strong></td>
+          <td class="center highlight-col"><span class="yes">🎁 25 Referrals (Free) or ⭐ Stars</span></td>
+          <td class="center"><span class="partial">Paid / Donate Only</span></td>
+          <td class="center"><span class="partial">External Crypto/Card</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Filterable Modules -->
+  <h2 class="section-title">All Free &amp; 💎 Paid Modules</h2>
+  <p class="section-sub">Filter between 100% Free tools and 💎 Pro growth features</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterCards('all', this)">All Features</button>
+    <button class="tab-btn" onclick="filterCards('free', this)">🆓 Free Features</button>
+    <button class="tab-btn" onclick="filterCards('pro', this)">💎 Paid / Pro Features</button>
+  </div>
+
+  <div class="grid" id="featureGrid">
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Moderation, Warns &amp; Bans</h3>
+      <p>Full Rose-compatible bans, temp-mutes, kicks, custom warning limits, purges, and message pinning.</p>
+      <span class="cmd">/ban • /tmute • /warnlimit</span>
+    </div>
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Smart Night Mode</h3>
+      <p>Automatically lock non-admin messages during sleeping hours (IST) and reopen chat in the morning.</p>
+      <span class="cmd">/nightmode 23:00 07:00</span>
+    </div>
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Antiflood, AntiRaid &amp; Locks</h3>
+      <p>Stop spam bursts, mass bot raids, links, media, bots, forwards, and edited link traps automatically.</p>
+      <span class="cmd">/setflood • /antiraid • /lock</span>
+    </div>
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Auto-Approve + Welcome DM</h3>
+      <p>Approve pending join requests automatically and send a custom welcome message directly in user PM.</p>
+      <span class="cmd">/autoapprove on • /captcha on</span>
+    </div>
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Whisper, Translator &amp; Connections</h3>
+      <p>Send private pop-up whispers inside groups, translate messages instantly, and manage groups from PM.</p>
+      <span class="cmd">/whisper • /tr hi • /connect</span>
+    </div>
+    <div class="card" data-type="free">
+      <span class="tag tag-free">🆓 FREE</span>
+      <h3>Log Channels, Reports &amp; Topics</h3>
+      <p>Track admin actions in a private log channel, handle @admin reports, and manage forum topics.</p>
+      <span class="cmd">/setlog • /reports • /newtopic</span>
+    </div>
+
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>Multi-Channel Force Join</h3>
+      <p>Require members to join up to 5 Telegram channels simultaneously before they can chat in your group.</p>
+      <span class="cmd">/setforcejoin @ch1 @ch2</span>
+    </div>
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>Force Add &amp; Link Unlock Task</h3>
+      <p>Grow organically by requiring new members to add friends or open your YouTube/website link first.</p>
+      <span class="cmd">/setforceadd 3 • /unlocktask</span>
+    </div>
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>Fake Admin &amp; Anti-Gaali Shield</h3>
+      <p>Auto-ban scammers copying admin names and filter Hindi, Hinglish &amp; English profanity automatically.</p>
+      <span class="cmd">/antifakeadmin • /antigaali</span>
+    </div>
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>Giveaways &amp; Scheduled Auto-Post</h3>
+      <p>Host automated lucky draws with live entry buttons and schedule recurring promotional messages.</p>
+      <span class="cmd">/giveaway • /autopost</span>
+    </div>
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>VIP Expiry &amp; Keyword Lead Alert</h3>
+      <p>Auto-remove paid members when VIP expires and get instant DM alerts when buyers mention tracked keywords.</p>
+      <span class="cmd">/setvip 30 • /trackword</span>
+    </div>
+    <div class="card" data-type="pro">
+      <span class="tag tag-pro">💎 PAID / PRO</span>
+      <h3>Federations &amp; Clone Settings</h3>
+      <p>Global-ban scammers across all your groups and clone rules, locks &amp; welcome settings in 2 seconds.</p>
+      <span class="cmd">/fban • /export • /import</span>
+    </div>
+  </div>
+
+  <!-- Pricing Section -->
+  <section class="pricing-box">
+    <h2>💎 Unlock Zorqiva Pro — Two Easy Ways</h2>
+    <p style="color: var(--muted); margin-top: 6px;">Pay instantly with Telegram Stars inside your group (<code>/buypro</code>) OR unlock 30 Days FREE by inviting 25 friends (<code>/refer</code>).</p>
+    <div class="plans">
+      <div class="plan">
+        <h4>🎁 Free Referral Unlock</h4>
+        <div class="price">25 Referrals</div>
+        <p style="color: var(--muted); font-size: 0.9rem;">30 Days Pro Plan Free • Use <code>/refer</code> &amp; <code>/redeem</code></p>
+      </div>
+      <div class="plan">
+        <h4>⭐ 1 Month Pro</h4>
+        <div class="price">100 Stars</div>
+        <p style="color: var(--muted); font-size: 0.9rem;">Instant 30-day automatic activation via <code>/buypro</code></p>
+      </div>
+      <div class="plan">
+        <h4>🌟 6 Months Pro</h4>
+        <div class="price">450 Stars</div>
+        <p style="color: var(--muted); font-size: 0.9rem;">Save 25% • 180 days of full Pro protection</p>
+      </div>
+      <div class="plan">
+        <h4>👑 1 Year Pro</h4>
+        <div class="price">800 Stars</div>
+        <p style="color: var(--muted); font-size: 0.9rem;">Best Value • 365 days of full Pro suite</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Zorqiva Bot (@Zorqiva_Bot) • Built for High-Growth Telegram Communities
+  </div>
+</footer>
+
+<script>
+  function filterCards(type, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#featureGrid .card').forEach(card => {
+      card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
