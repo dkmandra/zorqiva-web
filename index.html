@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zorqiva Bot — Next-Gen Telegram Group Management & Growth Bot</title>
+  <title>Zorqiva Bot — Complete Command Guide &amp; Telegram Group Suite</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -19,69 +19,90 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
     a { text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Navbar */
-    header { border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: rgba(11,15,25,0.92); backdrop-filter: blur(8px); z-index: 10; }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
+    header { border-bottom: 1px solid var(--border); padding: 15px 0; position: sticky; top: 0; background: rgba(11,15,25,0.94); backdrop-filter: blur(8px); z-index: 25; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .logo { font-size: 1.35rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
     .logo span { color: var(--primary); }
-    .nav-btn { background: var(--primary); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .nav-links { display: flex; gap: 14px; align-items: center; }
+    .nav-link { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .nav-link:hover { color: #fff; }
+    .nav-btn { background: var(--primary); color: #fff; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
 
     /* Hero */
-    .hero { text-align: center; padding: 56px 0 40px; }
-    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .hero { text-align: center; padding: 52px 0 36px; }
+    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
     h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 26px; font-size: 1.03rem; }
     .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary { background: var(--primary); color: #fff; padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; }
-    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 14px 26px; border-radius: 10px; font-weight: 600; font-size: 1rem; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 0.98rem; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 0.98rem; }
 
     /* Section Headings */
-    .section-title { text-align: center; margin: 52px 0 10px; font-size: 1.85rem; font-weight: 800; }
+    .section-title { text-align: center; margin: 56px 0 8px; font-size: 1.85rem; font-weight: 800; }
     .section-sub { text-align: center; color: var(--muted); margin-bottom: 26px; font-size: 0.96rem; }
+
+    /* 3-Step Setup */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(59,130,246,0.2); color: #60a5fa; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
 
     /* Comparison Table */
     .comp-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; margin-bottom: 56px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; text-align: left; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; text-align: left; }
     thead { background: #182238; }
-    th, td { padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
     th { font-weight: 700; color: #fff; }
     th.highlight-col { background: rgba(59,130,246,0.2); color: #60a5fa; text-align: center; border-left: 1px solid rgba(59,130,246,0.35); border-right: 1px solid rgba(59,130,246,0.35); }
     th.center, td.center { text-align: center; }
     td.highlight-col { background: rgba(59,130,246,0.07); font-weight: 600; border-left: 1px solid rgba(59,130,246,0.2); border-right: 1px solid rgba(59,130,246,0.2); }
     tr:last-child td { border-bottom: none; }
     .yes { color: var(--green); font-weight: 700; }
-    .pro-pill { display: inline-block; background: rgba(245,158,11,0.16); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
-    .free-pill { display: inline-block; background: rgba(16,185,129,0.16); color: var(--green); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .pro-pill { display: inline-block; background: rgba(245,158,11,0.16); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+    .free-pill { display: inline-block; background: rgba(16,185,129,0.16); color: var(--green); padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
     .no { color: var(--red); font-weight: 600; opacity: 0.85; }
-    .partial { color: var(--muted); font-size: 0.86rem; }
+    .partial { color: var(--muted); font-size: 0.85rem; }
 
-    /* Filter Tabs */
-    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
-    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    /* Command Documentation Section */
+    .search-box { max-width: 540px; margin: 0 auto 18px; }
+    .search-box input { width: 100%; padding: 13px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 0.96rem; outline: none; }
+    .search-box input:focus { border-color: var(--primary); }
+    .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Feature Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 56px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-3px); border-color: #334155; }
-    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
-    .tag-free { background: rgba(16,185,129,0.15); color: var(--green); }
-    .tag-pro { background: rgba(245,158,11,0.15); color: var(--accent); }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-    .cmd { display: inline-block; margin-top: 10px; background: #090d16; color: #93c5fd; padding: 3px 8px; border-radius: 5px; font-family: monospace; font-size: 0.82rem; }
+    .cmd-category { margin-bottom: 34px; }
+    .cat-header { font-size: 1.25rem; font-weight: 800; color: #e2e8f0; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .cmd-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .cmd-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cmd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .cmd-name { font-family: monospace; font-size: 1.02rem; font-weight: 700; color: #60a5fa; }
+    .cmd-desc { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 10px; }
+    .cmd-ex-box { background: #090d16; border: 1px solid #1a243b; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cmd-ex { font-family: monospace; font-size: 0.8rem; color: #93c5fd; word-break: break-all; }
+    .copy-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 4px 9px; border-radius: 5px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
+    .copy-btn:hover { background: var(--primary); border-color: var(--primary); }
 
     /* Pricing */
-    .pricing-box { background: linear-gradient(145deg, #131a2a, #192338); border: 1px solid #2b3b5e; border-radius: 18px; padding: 32px; text-align: center; margin-bottom: 56px; }
+    .pricing-box { background: linear-gradient(145deg, #131a2a, #192338); border: 1px solid #2b3b5e; border-radius: 18px; padding: 32px; text-align: center; margin: 56px 0; }
     .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
     .plan { background: #0d1320; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
     .plan h4 { color: var(--accent); font-size: 1.1rem; margin-bottom: 6px; }
     .price { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
 
-    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto 56px; display: flex; flex-direction: column; gap: 12px; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.93rem; }
+
+    /* Floating Button */
+    .float-btn { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(59,130,246,0.45); z-index: 30; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 65px; text-align: center; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -89,23 +110,49 @@
 <header>
   <div class="container nav">
     <div class="logo">🛡️ Zorqiva<span>Bot</span></div>
-    <a href="https://t.me/Zorqiva_Bot?startgroup=true" class="nav-btn">+ Add to Group</a>
+    <div class="nav-links">
+      <a href="#comparison" class="nav-link">Comparison</a>
+      <a href="#commands" class="nav-link">All Commands</a>
+      <a href="#pricing" class="nav-link">Pro Plans</a>
+      <a href="https://t.me/Zorqiva_Bot?startgroup=true" class="nav-btn">+ Add to Group</a>
+    </div>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <div class="badge">⚡ 24×7 Live • Rose-Style Controls + Pro Growth Suite</div>
+    <div class="badge">⚡ 24×7 Live • Complete Rose-Style Controls + Pro Growth Suite</div>
     <h1>Supercharge Your Telegram Group with <span>Zorqiva Bot</span></h1>
     <p>Complete moderation, anti-spam protection, smart night mode, secret whispers, forced channel growth, automated giveaways, and instant Telegram Stars Pro upgrades.</p>
     <div class="cta-group">
       <a href="https://t.me/Zorqiva_Bot?startgroup=true" class="btn-primary">➕ Add Zorqiva to Group</a>
-      <a href="https://t.me/Zorqiva_Bot?start=help" class="btn-secondary">📚 Explore Commands</a>
+      <a href="#commands" class="btn-secondary">📖 Read All Commands Guide</a>
     </div>
   </section>
 
+  <!-- 3-Step Setup -->
+  <h2 class="section-title">⚡ Setup in 30 Seconds</h2>
+  <p class="section-sub">No coding or complicated dashboard needed — configure everything inside Telegram</p>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Add Bot to Group</h3>
+      <p style="color: var(--muted); font-size: 0.92rem;">Tap <b>Add Zorqiva to Group</b> and select your Telegram group or supergroup.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Promote as Admin</h3>
+      <p style="color: var(--muted); font-size: 0.92rem;">Grant admin rights (Delete Messages, Ban Users, Invite Links) so locks and CAPTCHA work smoothly.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Run Commands or Unlock Pro</h3>
+      <p style="color: var(--muted); font-size: 0.92rem;">Use any command below, or unlock 💎 Pro features via <code>/buypro</code> or 25 referrals.</p>
+    </div>
+  </div>
+
   <!-- Comparison Section -->
-  <h2 class="section-title">⚔️ Zorqiva Bot vs Rose &amp; Group Help</h2>
+  <h2 class="section-title" id="comparison">⚔️ Zorqiva Bot vs Rose &amp; Group Help</h2>
   <p class="section-sub">See why modern Telegram group owners are upgrading from traditional bots to Zorqiva Bot</p>
 
   <div class="comp-wrap">
@@ -121,13 +168,13 @@
       <tbody>
         <tr>
           <td><strong>Core Moderation</strong> (Ban, Mute, Warns, Locks, Filters, Notes)</td>
-          <td class="center highlight-col"><span class="free-pill">✅ 100% Free</span></td>
+          <td class="center highlight-col"><span class="free-pill">✅ Free</span></td>
           <td class="center"><span class="yes">✅ Free</span></td>
           <td class="center"><span class="yes">✅ Free</span></td>
         </tr>
         <tr>
           <td><strong>Antiflood, AntiRaid, Log Channels, Reports &amp; Topics</strong></td>
-          <td class="center highlight-col"><span class="free-pill">✅ 100% Free</span></td>
+          <td class="center highlight-col"><span class="free-pill">✅ Free</span></td>
           <td class="center"><span class="yes">✅ Free</span></td>
           <td class="center"><span class="partial">⚠️ Limited</span></td>
         </tr>
@@ -189,93 +236,24 @@
     </table>
   </div>
 
-  <!-- Filterable Modules -->
-  <h2 class="section-title">All Free &amp; 💎 Paid Modules</h2>
-  <p class="section-sub">Filter between 100% Free tools and 💎 Pro growth features</p>
+  <!-- Complete Step-by-Step Command Guide -->
+  <h2 class="section-title" id="commands">📖 Complete Command Guide (Step-by-Step)</h2>
+  <p class="section-sub">Every command explained clearly with usage examples — search or filter by category below</p>
+
+  <div class="search-box">
+    <input type="text" id="cmdSearch" placeholder="🔍 Search any command (e.g. /ban, /nightmode, /giveaway, /fban)..." onkeyup="filterCommands()" />
+  </div>
+
   <div class="tabs">
-    <button class="tab-btn active" onclick="filterCards('all', this)">All Features</button>
-    <button class="tab-btn" onclick="filterCards('free', this)">🆓 Free Features</button>
-    <button class="tab-btn" onclick="filterCards('pro', this)">💎 Paid / Pro Features</button>
+    <button class="tab-btn active" onclick="setPlanFilter('all', this)">All Commands</button>
+    <button class="tab-btn" onclick="setPlanFilter('free', this)">🆓 Free Commands Only</button>
+    <button class="tab-btn" onclick="setPlanFilter('pro', this)">💎 Paid / Pro Commands Only</button>
   </div>
 
-  <div class="grid" id="featureGrid">
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Moderation, Warns &amp; Bans</h3>
-      <p>Full Rose-compatible bans, temp-mutes, kicks, custom warning limits, purges, and message pinning.</p>
-      <span class="cmd">/ban • /tmute • /warnlimit</span>
-    </div>
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Smart Night Mode</h3>
-      <p>Automatically lock non-admin messages during sleeping hours (IST) and reopen chat in the morning.</p>
-      <span class="cmd">/nightmode 23:00 07:00</span>
-    </div>
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Antiflood, AntiRaid &amp; Locks</h3>
-      <p>Stop spam bursts, mass bot raids, links, media, bots, forwards, and edited link traps automatically.</p>
-      <span class="cmd">/setflood • /antiraid • /lock</span>
-    </div>
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Auto-Approve + Welcome DM</h3>
-      <p>Approve pending join requests automatically and send a custom welcome message directly in user PM.</p>
-      <span class="cmd">/autoapprove on • /captcha on</span>
-    </div>
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Whisper, Translator &amp; Connections</h3>
-      <p>Send private pop-up whispers inside groups, translate messages instantly, and manage groups from PM.</p>
-      <span class="cmd">/whisper • /tr hi • /connect</span>
-    </div>
-    <div class="card" data-type="free">
-      <span class="tag tag-free">🆓 FREE</span>
-      <h3>Log Channels, Reports &amp; Topics</h3>
-      <p>Track admin actions in a private log channel, handle @admin reports, and manage forum topics.</p>
-      <span class="cmd">/setlog • /reports • /newtopic</span>
-    </div>
-
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>Multi-Channel Force Join</h3>
-      <p>Require members to join up to 5 Telegram channels simultaneously before they can chat in your group.</p>
-      <span class="cmd">/setforcejoin @ch1 @ch2</span>
-    </div>
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>Force Add &amp; Link Unlock Task</h3>
-      <p>Grow organically by requiring new members to add friends or open your YouTube/website link first.</p>
-      <span class="cmd">/setforceadd 3 • /unlocktask</span>
-    </div>
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>Fake Admin &amp; Anti-Gaali Shield</h3>
-      <p>Auto-ban scammers copying admin names and filter Hindi, Hinglish &amp; English profanity automatically.</p>
-      <span class="cmd">/antifakeadmin • /antigaali</span>
-    </div>
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>Giveaways &amp; Scheduled Auto-Post</h3>
-      <p>Host automated lucky draws with live entry buttons and schedule recurring promotional messages.</p>
-      <span class="cmd">/giveaway • /autopost</span>
-    </div>
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>VIP Expiry &amp; Keyword Lead Alert</h3>
-      <p>Auto-remove paid members when VIP expires and get instant DM alerts when buyers mention tracked keywords.</p>
-      <span class="cmd">/setvip 30 • /trackword</span>
-    </div>
-    <div class="card" data-type="pro">
-      <span class="tag tag-pro">💎 PAID / PRO</span>
-      <h3>Federations &amp; Clone Settings</h3>
-      <p>Global-ban scammers across all your groups and clone rules, locks &amp; welcome settings in 2 seconds.</p>
-      <span class="cmd">/fban • /export • /import</span>
-    </div>
-  </div>
+  <div id="commandsContainer"></div>
 
   <!-- Pricing Section -->
-  <section class="pricing-box">
+  <section class="pricing-box" id="pricing">
     <h2>💎 Unlock Zorqiva Pro — Two Easy Ways</h2>
     <p style="color: var(--muted); margin-top: 6px;">Pay instantly with Telegram Stars inside your group (<code>/buypro</code>) OR unlock 30 Days FREE by inviting 25 friends (<code>/refer</code>).</p>
     <div class="plans">
@@ -301,7 +279,27 @@
       </div>
     </div>
   </section>
+
+  <!-- FAQ Section -->
+  <h2 class="section-title">❓ Frequently Asked Questions</h2>
+  <p class="section-sub">Quick answers for Telegram group admins</p>
+  <div class="faq-list">
+    <details>
+      <summary>How do I unlock Pro features for free? <span>+</span></summary>
+      <p>Start <b>@Zorqiva_Bot</b> in private chat and send <code>/refer</code> to get your personal invite link. Once 25 users start the bot using your link, send <code>/redeem</code> inside your group to activate 30 days of Pro for free.</p>
+    </details>
+    <details>
+      <summary>How does Telegram Stars payment work? <span>+</span></summary>
+      <p>Send <code>/buypro</code> inside your group and choose a plan (100, 450, or 800 Stars). An official Telegram Stars invoice opens in your DM, and Pro features activate within 1 second of payment.</p>
+    </details>
+    <details>
+      <summary>Can I manage my group settings privately from DM? <span>+</span></summary>
+      <p>Yes! Use <code>/connect &lt;group_id&gt;</code> in private chat with the bot to configure rules, welcome messages, locks, and filters without cluttering your public group chat.</p>
+    </details>
+  </div>
 </main>
+
+<a href="https://t.me/Zorqiva_Bot" class="float-btn">💬 Open @Zorqiva_Bot</a>
 
 <footer>
   <div class="container">
@@ -310,13 +308,192 @@
 </footer>
 
 <script>
-  function filterCards(type, btn) {
+  const COMMAND_CATEGORIES = [
+    {
+      title: "💎 Exclusive Paid / Pro Growth & Security Commands",
+      items: [
+        { cmd: "/setforcejoin", plan: "pro", desc: "Force members to join up to 5 Telegram channels before they can send messages (1 channel is Free).", ex: "/setforcejoin @Channel1 @Channel2" },
+        { cmd: "/setforceadd", plan: "pro", desc: "Require new members to add a specific number of friends to the group before chatting. Use 0 to turn off.", ex: "/setforceadd 3" },
+        { cmd: "/unlocktask", plan: "pro", desc: "Require new members to open your YouTube video or website link and wait 10 seconds before unlocking chat.", ex: "/unlocktask https://youtube.com/watch?v=xxx" },
+        { cmd: "/antifakeadmin", plan: "pro", desc: "Automatically detects and bans scammers who join the group using an Admin's display name.", ex: "/antifakeadmin on" },
+        { cmd: "/antigaali", plan: "pro", desc: "Built-in Hindi, Hinglish & English profanity filter that auto-deletes abusive messages and warns offenders.", ex: "/antigaali on" },
+        { cmd: "/giveaway", plan: "pro", desc: "Start a live lucky draw giveaway with an interactive join button. Bot automatically picks random winner(s) when time ends.", ex: "/giveaway 10 1 ₹500 Amazon Voucher" },
+        { cmd: "/autopost", plan: "pro", desc: "Schedule recurring promotional messages or rules every X hours automatically.", ex: "/autopost 4 Join our official channel @YourChannel" },
+        { cmd: "/autodelete", plan: "pro", desc: "Automatically delete commands typed in the group after X seconds to keep chat clean.", ex: "/autodelete 15" },
+        { cmd: "/trackword", plan: "pro", desc: "Get an instant DM alert with message link whenever someone mentions a tracked keyword (like 'buy' or 'price').", ex: "/trackword price" },
+        { cmd: "/setvip", plan: "pro", desc: "Reply to a paid member to grant VIP access for X days. Bot automatically removes them when VIP expires.", ex: "/setvip 30" },
+        { cmd: "/checkvip", plan: "pro", desc: "Check how many days are remaining in your or a replied member's VIP subscription.", ex: "/checkvip" },
+        { cmd: "/fedcreate", plan: "pro", desc: "Create a multi-group Federation network so you can ban scammers across all your groups together.", ex: "/fedcreate MyNetwork" },
+        { cmd: "/fedjoin", plan: "pro", desc: "Link the current group to an existing Federation using its Fed ID.", ex: "/fedjoin fed_a1b2c3d4" },
+        { cmd: "/fban", plan: "pro", desc: "Reply to a scammer to globally ban them across every group linked to your Federation.", ex: "/fban Scammer across groups" },
+        { cmd: "/export", plan: "pro", desc: "Generate a backup code containing all your group's rules, welcome, locks & security settings.", ex: "/export" },
+        { cmd: "/import", plan: "pro", desc: "Paste an export code in another Pro group to copy all settings in 2 seconds.", ex: "/import eyJ3ZWxjb21lI..." },
+        { cmd: "/topusers", plan: "pro", desc: "Display the Top 10 most active members leaderboard in the group.", ex: "/topusers" },
+        { cmd: "/tagall", plan: "pro", desc: "Mention active group members in safe batches of 5 for important announcements.", ex: "/tagall Live session starting now!" }
+      ]
+    },
+    {
+      title: "🔨 Moderation & Warning Commands",
+      items: [
+        { cmd: "/ban", plan: "free", desc: "Reply to a user's message (or pass User ID) to permanently ban them from the group.", ex: "/ban" },
+        { cmd: "/unban", plan: "free", desc: "Reply to a user or pass their User ID to lift a ban so they can rejoin.", ex: "/unban 123456789" },
+        { cmd: "/kick", plan: "free", desc: "Remove a user from the group without banning them (they can rejoin via invite link).", ex: "/kick" },
+        { cmd: "/mute", plan: "free", desc: "Restrict a user from sending any messages indefinitely until unmuted.", ex: "/mute" },
+        { cmd: "/tmute", plan: "free", desc: "Temporarily mute a user for minutes (m), hours (h), or days (d).", ex: "/tmute 2h" },
+        { cmd: "/unmute", plan: "free", desc: "Restore full messaging and media permissions to a muted user.", ex: "/unmute" },
+        { cmd: "/warn", plan: "free", desc: "Reply to a user to issue a warning. Reaching max warnings triggers auto-punishment.", ex: "/warn No spam links" },
+        { cmd: "/warns", plan: "free", desc: "Check how many warnings you or a replied user currently have.", ex: "/warns" },
+        { cmd: "/resetwarns", plan: "free", desc: "Clear all warnings for a replied user back to 0.", ex: "/resetwarns" },
+        { cmd: "/warnlimit", plan: "free", desc: "Set how many warnings (2 to 10) trigger punishment (default is 3).", ex: "/warnlimit 4" },
+        { cmd: "/warnmode", plan: "free", desc: "Choose punishment when warning limit is reached: ban, mute, or kick.", ex: "/warnmode mute" },
+        { cmd: "/purge", plan: "free", desc: "Reply to an older message to bulk-delete all messages below it at once.", ex: "/purge" },
+        { cmd: "/pin", plan: "free", desc: "Reply to any important message to pin it at the top of the group.", ex: "/pin" },
+        { cmd: "/unpin", plan: "free", desc: "Unpin the most recently pinned message in the group.", ex: "/unpin" }
+      ]
+    },
+    {
+      title: "🛡️ Anti-Spam, Locks, Antiflood & AntiRaid",
+      items: [
+        { cmd: "/lock", plan: "free", desc: "Block specific content types: all, links, url, stickers, gifs, forwards, media, photo, video, audio, document, bot, command.", ex: "/lock links" },
+        { cmd: "/unlock", plan: "free", desc: "Re-allow a previously locked content type in the group.", ex: "/unlock stickers" },
+        { cmd: "/addbl", plan: "free", desc: "Add a specific word or phrase to the group blacklist. Messages containing it are deleted and warned.", ex: "/addbl promo" },
+        { cmd: "/delbl", plan: "free", desc: "Remove a word from the group blacklist.", ex: "/delbl promo" },
+        { cmd: "/setflood", plan: "free", desc: "Punish users who send X consecutive messages in a row (use 'off' to disable).", ex: "/setflood 5" },
+        { cmd: "/setfloodmode", plan: "free", desc: "Set antiflood punishment action: ban, mute, or kick.", ex: "/setfloodmode mute" },
+        { cmd: "/antiraid", plan: "free", desc: "Auto-lock group joins for 10 minutes if 6 or more users join within 15 seconds.", ex: "/antiraid on" },
+        { cmd: "/captcha", plan: "free", desc: "Mute new members on join until they tap the 'I am Human (Verify)' button.", ex: "/captcha on" },
+        { cmd: "/nightmode", plan: "free", desc: "Automatically lock non-admin messages during sleeping hours (IST) and unlock in the morning.", ex: "/nightmode 23:00 07:00" }
+      ]
+    },
+    {
+      title: "👋 Greetings, Rules, Filters & Notes",
+      items: [
+        { cmd: "/setwelcome", plan: "free", desc: "Set a custom welcome message using HTML tags and {first}, {chat} variables.", ex: "/setwelcome Welcome {first} to {chat}!" },
+        { cmd: "/resetwelcome", plan: "free", desc: "Reset the group welcome message back to default.", ex: "/resetwelcome" },
+        { cmd: "/cleanwelcome", plan: "free", desc: "Automatically delete the previous welcome message when a new member joins.", ex: "/cleanwelcome on" },
+        { cmd: "/goodbye", plan: "free", desc: "Turn goodbye messages ON or OFF when members leave the group.", ex: "/goodbye on" },
+        { cmd: "/setgoodbye", plan: "free", desc: "Customize the goodbye message sent when someone leaves.", ex: "/setgoodbye Goodbye {first}!" },
+        { cmd: "/autoapprove", plan: "free", desc: "Automatically approve pending join requests and send the welcome message to user's DM.", ex: "/autoapprove on" },
+        { cmd: "/setrules", plan: "free", desc: "Set custom group rules.", ex: "/setrules 1. Be respectful 2. No links" },
+        { cmd: "/rules", plan: "free", desc: "Display the group rules.", ex: "/rules" },
+        { cmd: "/privaterules", plan: "free", desc: "Send a 'Read Rules in PM' button in group instead of posting long rules publicly.", ex: "/privaterules on" },
+        { cmd: "/filter", plan: "free", desc: "Create an automatic keyword reply whenever someone types that trigger word.", ex: "/filter website Visit https://dkmandra.github.io/zorqiva-web/" },
+        { cmd: "/stop", plan: "free", desc: "Delete an existing keyword auto-reply filter.", ex: "/stop website" },
+        { cmd: "/save", plan: "free", desc: "Save a reusable note that anyone can trigger anytime by typing #notename.", ex: "/save timing Group opens at 9 AM" },
+        { cmd: "/notes", plan: "free", desc: "View a list of all saved notes in the group.", ex: "/notes" },
+        { cmd: "/clear", plan: "free", desc: "Delete a saved note by name.", ex: "/clear timing" }
+      ]
+    },
+    {
+      title: "🔗 Connections, Approvals, Logs, Reports & Topics",
+      items: [
+        { cmd: "/connect", plan: "free", desc: "Connect to your group from bot PM so you can edit rules, locks & filters privately.", ex: "/connect -1001234567890" },
+        { cmd: "/disconnect", plan: "free", desc: "Disconnect your PM session from the currently connected group.", ex: "/disconnect" },
+        { cmd: "/connection", plan: "free", desc: "Check which group you are currently connected to in PM.", ex: "/connection" },
+        { cmd: "/approve", plan: "free", desc: "Reply to a trusted user to exempt them from all locks, blacklists, and antiflood.", ex: "/approve" },
+        { cmd: "/unapprove", plan: "free", desc: "Remove trusted approval status from a replied user.", ex: "/unapprove" },
+        { cmd: "/approved", plan: "free", desc: "List all approved members in the group.", ex: "/approved" },
+        { cmd: "/disable", plan: "free", desc: "Disable a specific command for regular non-admin members.", ex: "/disable rules" },
+        { cmd: "/enable", plan: "free", desc: "Re-enable a disabled command.", ex: "/enable rules" },
+        { cmd: "/disabled", plan: "free", desc: "View all commands currently disabled in the group.", ex: "/disabled" },
+        { cmd: "/cleanjoin", plan: "free", desc: "Auto-delete 'User joined' and 'User left' system service messages.", ex: "/cleanjoin on" },
+        { cmd: "/cleancommand", plan: "free", desc: "Auto-delete slash commands typed by users in group chat.", ex: "/cleancommand on" },
+        { cmd: "/setlog", plan: "free", desc: "Link a private log channel (add bot as admin there first) to record bans, warns & actions.", ex: "/setlog -1001234567890" },
+        { cmd: "/unsetlog", plan: "free", desc: "Unlink the log channel from the group.", ex: "/unsetlog" },
+        { cmd: "/reports", plan: "free", desc: "Allow members to alert admins by replying with @admin or /report.", ex: "/reports on" },
+        { cmd: "/report", plan: "free", desc: "Reply to a spam or abusive message to notify all group administrators.", ex: "/report" },
+        { cmd: "/newtopic", plan: "free", desc: "Create a new forum topic inside a Forum-enabled Supergroup.", ex: "/newtopic General Chat" },
+        { cmd: "/closetopic", plan: "free", desc: "Close the current forum topic.", ex: "/closetopic" },
+        { cmd: "/reopentopic", plan: "free", desc: "Reopen a closed forum topic.", ex: "/reopentopic" }
+      ]
+    },
+    {
+      title: "⭐ Payments, Referrals, Whisper & Utilities",
+      items: [
+        { cmd: "/buypro", plan: "free", desc: "Open the Telegram Stars upgrade menu inside your group for instant Pro activation.", ex: "/buypro" },
+        { cmd: "/refer", plan: "free", desc: "Get your personal referral link and check progress toward 25 referrals for Free Pro.", ex: "/refer" },
+        { cmd: "/redeem", plan: "free", desc: "Run inside your group once you reach 25 referrals to activate 30 days of Pro for free.", ex: "/redeem" },
+        { cmd: "/whisper", plan: "free", desc: "Send a secret pop-up whisper inside a public group that only the tagged user can open.", ex: "/whisper @username Meet at 5 PM" },
+        { cmd: "/tr", plan: "free", desc: "Reply to any message to translate it instantly into Hindi (hi), English (en), Spanish (es), etc.", ex: "/tr hi" },
+        { cmd: "/admins", plan: "free", desc: "Alert all group administrators with an optional reason.", ex: "/admins Need help here" },
+        { cmd: "/info", plan: "free", desc: "View User ID, Username, Group Chat ID, and current Free/Pro plan status.", ex: "/info" },
+        { cmd: "/help", plan: "free", desc: "Open the interactive Rose-style 3-column Help & Modules menu.", ex: "/help" }
+      ]
+    }
+  ];
+
+  let activePlan = 'all';
+
+  function renderCommands() {
+    const container = document.getElementById('commandsContainer');
+    const query = document.getElementById('cmdSearch').value.toLowerCase().trim();
+    container.innerHTML = '';
+
+    COMMAND_CATEGORIES.forEach(cat => {
+      const filtered = cat.items.filter(item => {
+        const matchPlan = activePlan === 'all' || item.plan === activePlan;
+        const matchText = item.cmd.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.ex.toLowerCase().includes(query);
+        return matchPlan && matchText;
+      });
+
+      if (filtered.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'cmd-category';
+        sec.innerHTML = `<div class="cat-header">${cat.title} (${filtered.length})</div>`;
+        const grid = document.createElement('div');
+        grid.className = 'cmd-list';
+
+        filtered.forEach(item => {
+          const badge = item.plan === 'pro'
+            ? `<span class="pro-pill">💎 PAID / PRO</span>`
+            : `<span class="free-pill">🆓 FREE</span>`;
+          const card = document.createElement('div');
+          card.className = 'cmd-item';
+          card.innerHTML = `
+            <div>
+              <div class="cmd-top">
+                <span class="cmd-name">${item.cmd}</span>
+                ${badge}
+              </div>
+              <p class="cmd-desc">${item.desc}</p>
+            </div>
+            <div class="cmd-ex-box">
+              <span class="cmd-ex">${item.ex}</span>
+              <button class="copy-btn" onclick="copyText('${item.ex.replace(/'/g, "\\'")}', this)">Copy</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      }
+    });
+
+    if (!container.innerHTML) {
+      container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:30px;">No commands matched your search.</p>`;
+    }
+  }
+
+  function setPlanFilter(plan, btn) {
+    activePlan = plan;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('#featureGrid .card').forEach(card => {
-      card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
-    });
+    renderCommands();
   }
+
+  function filterCommands() {
+    renderCommands();
+  }
+
+  function copyText(txt, btn) {
+    navigator.clipboard.writeText(txt);
+    const prev = btn.innerText;
+    btn.innerText = 'Copied!';
+    setTimeout(() => btn.innerText = prev, 1200);
+  }
+
+  renderCommands();
 </script>
 </body>
 </html>
