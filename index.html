@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zorqiva Bot — Complete Command Guide &amp; Telegram Group Suite</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230b0f19' stroke='%233b82f6' stroke-width='4'/><path d='M50 16 L80 28 V52 C80 70 66 83 50 88 C34 83 20 70 20 52 V28 Z' fill='%23131a2a' stroke='%2360a5fa' stroke-width='4'/><text x='50' y='63' font-family='sans-serif' font-weight='900' font-size='38' fill='%2360a5fa' text-anchor='middle'>Z</text></svg>" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -26,7 +26,6 @@
     header { border-bottom: 1px solid var(--border); padding: 15px 0; position: sticky; top: 0; background: rgba(11,15,25,0.94); backdrop-filter: blur(8px); z-index: 25; }
     .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .logo { font-size: 1.35rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; }
-    .logo img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid #3b82f6; }
     .logo span { color: var(--primary); }
     .nav-links { display: flex; gap: 14px; align-items: center; }
     .nav-link { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
@@ -35,7 +34,7 @@
 
     /* Hero */
     .hero { text-align: center; padding: 48px 0 36px; }
-    .hero-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #3b82f6; box-shadow: 0 0 28px rgba(59,130,246,0.45); margin: 0 auto 18px; display: block; }
+    .hero-avatar { width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 0 28px rgba(59,130,246,0.45); display: flex; align-items: center; justify-content: center; }
     .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; }
     h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
     h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -113,7 +112,17 @@
 <header>
   <div class="container nav">
     <div class="logo">
-      <img src="logo.png" alt="Zorqiva Bot Logo" />
+      <svg width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#0d1322" stroke="url(#zGrad1)" stroke-width="4"/>
+        <path d="M50 18 L78 29 V51 C78 68 65 80 50 85 C35 80 22 68 22 51 V29 Z" fill="#131c31" stroke="url(#zGrad1)" stroke-width="4"/>
+        <path d="M36 37 H64 L36 63 H64" fill="none" stroke="url(#zGrad1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       Zorqiva<span>Bot</span>
     </div>
     <div class="nav-links">
@@ -127,7 +136,19 @@
 
 <main class="container">
   <section class="hero">
-    <img src="logo.png" alt="Zorqiva Bot Profile" class="hero-avatar" />
+    <div class="hero-avatar">
+      <svg width="96" height="96" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#0d1322" stroke="url(#zGrad2)" stroke-width="4"/>
+        <path d="M50 18 L78 29 V51 C78 68 65 80 50 85 C35 80 22 68 22 51 V29 Z" fill="#131c31" stroke="url(#zGrad2)" stroke-width="4"/>
+        <path d="M36 37 H64 L36 63 H64" fill="none" stroke="url(#zGrad2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
     <div class="badge">⚡ 24×7 Live • Complete Rose-Style Controls + Pro Growth Suite</div>
     <h1>Supercharge Your Telegram Group with <span>Zorqiva Bot</span></h1>
     <p>Complete moderation, anti-spam protection, smart night mode, secret whispers, forced channel growth, automated giveaways, and instant Telegram Stars Pro upgrades.</p>
