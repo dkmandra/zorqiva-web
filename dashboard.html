@@ -184,8 +184,8 @@
     .btn-teal { background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(45, 212, 191, 0.42); color: var(--teal-light); }
     .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 8px; }
 
-    main { position: relative; z-index: 10; max-width: var(--max-w); margin: 0 auto; padding: 0 15px; }
-    section { padding: 40px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    main { position: relative; z-index: 10; max-width: var(--max-w); width: 100%; margin: 0 auto; padding: 0 14px; }
+    section { padding: 38px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 
     .sec-tag {
       display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
@@ -197,7 +197,7 @@
     h2 { font-size: clamp(21px, 5.2vw, 32px); line-height: 1.22; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; }
     .gold { color: var(--gold-light); }
     .teal { color: var(--teal-light); }
-    .lead { font-size: 14px; color: var(--text-muted); max-width: 680px; margin-bottom: 18px; }
+    .lead { font-size: 14px; color: var(--text-muted); max-width: 720px; margin-bottom: 18px; }
 
     .cta-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     @media (min-width: 480px) { .cta-group { flex-direction: row; flex-wrap: wrap; } }
@@ -233,10 +233,10 @@
     }
     .footer-jump-link:hover { border-color: var(--teal-light); color: var(--teal-light); }
 
-    /* ================= FAQ CARDS-STYLE TABLE UI ================= */
+    /* ================= FAQ CARDS-STYLE TABLE UI (RESPONSIVE) ================= */
     .faq-search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
     .faq-search-bar input {
-      flex: 1; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(45, 212, 191, 0.35);
+      flex: 1; min-width: 0; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(45, 212, 191, 0.35);
       background: rgba(9, 16, 31, 0.92); color: var(--text-main); font-size: 14px; outline: none;
     }
 
@@ -257,19 +257,16 @@
       border-color: var(--gold);
       background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(245, 158, 11, 0.14));
     }
-    .faq-cat-card .c-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .faq-cat-card .c-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
     .faq-cat-card .c-count { font-size: 11px; color: var(--teal-light); font-weight: 700; }
 
     .faq-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 900px) { .faq-layout { grid-template-columns: 1fr 290px; align-items: start; } }
 
-    .faq-panel { background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.2); border-radius: 15px; padding: 14px; backdrop-filter: blur(14px); }
-    .faq-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 8px; }
+    .faq-panel { background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.2); border-radius: 15px; padding: 14px; backdrop-filter: blur(14px); min-width: 0; }
+    .faq-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 8px; }
 
-    /* Cards-style table rows */
-    .faq-table-wrap { width: 100%; overflow-x: auto; }
-    .faq-cards-table { width: 100%; border-collapse: separate; border-spacing: 0 9px; min-width: 540px; }
+    .faq-cards-table { width: 100%; border-collapse: separate; border-spacing: 0 9px; }
     .faq-row-card {
       background: rgba(5, 10, 22, 0.82);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -277,17 +274,24 @@
     }
     .faq-row-card.open { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45); }
     .faq-row-card td { padding: 12px 13px; vertical-align: top; }
-    .faq-row-card td:first-child { border-radius: 11px 0 0 11px; width: 64px; }
-    .faq-row-card td:nth-child(2) { width: 170px; }
+    .faq-row-card td:first-child { border-radius: 11px 0 0 11px; width: 60px; }
+    .faq-row-card td:nth-child(2) { width: 185px; }
     .faq-row-card td:last-child { border-radius: 0 11px 11px 0; }
 
+    @media (max-width: 639px) {
+      .faq-cards-table, .faq-cards-table tbody, .faq-row-card, .faq-row-card td { display: block; width: 100%; }
+      .faq-row-card { border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
+      .faq-row-card td { padding: 4px 0; border-radius: 0 !important; width: auto !important; }
+      .faq-row-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    }
+
     .q-num {
-      display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 6px;
+      display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 6px;
       border-radius: 7px; background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.4);
       color: var(--teal-light); font-size: 11px; font-weight: 800;
     }
     .cat-pill {
-      display: inline-block; padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 600;
+      display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 600;
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1;
     }
     .faq-q-btn {
@@ -307,13 +311,10 @@
     .page-btn.active { background: var(--gold); border-color: var(--gold); color: #04070f; }
 
     .support-box { background: var(--card-bg); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 18px; text-align: center; backdrop-filter: blur(14px); }
-    .faq-summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .sum-pill { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 11px 10px; text-align: center; }
-    .sum-pill strong { display: block; font-size: 13px; color: var(--gold-light); }
-    .sum-pill span { font-size: 11px; color: var(--text-muted); }
 
     /* ================= FOOTER (CARD-STYLE UI MATCHING SCREENSHOTS) ================= */
-    footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 15px 28px; }
+    footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 14px 28px; }
+    @media (min-width: 640px) { footer { padding: 44px 22px 32px; } }
     .footer-inner { max-width: var(--max-w); margin: 0 auto; }
     .footer-brand { text-align: center; margin-bottom: 22px; }
     .footer-brand .logo-spin { margin: 0 auto 8px; width: 42px; height: 42px; }
@@ -358,10 +359,26 @@
     .support-tile {
       background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 11px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      text-decoration: none; color: var(--text-main);
+      text-decoration: none; color: var(--text-main); width: 100%;
     }
     .support-tile strong { display: block; font-size: 13px; }
-    .support-tile small { font-size: 11.5px; color: var(--text-muted); }
+    .support-tile small { font-size: 11.5px; color: var(--text-muted); word-break: break-all; }
+
+    /* Inline Request Box (opens when Submit a Request is tapped) */
+    .request-drawer-box {
+      display: none; margin-top: 12px; background: rgba(5, 10, 22, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 14px;
+    }
+    .request-drawer-box.open { display: block; }
+    .req-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 640px) { .req-grid { grid-template-columns: 1fr 1fr; } }
+    .req-input, .req-textarea, .req-select {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #070d1b; color: var(--text-main); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .req-textarea { min-height: 88px; resize: vertical; grid-column: 1 / -1; }
+    .req-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .req-status { font-size: 12.5px; color: var(--teal-light); }
 
     .newsletter-box {
       margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.25);
@@ -370,7 +387,7 @@
     .newsletter-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     @media (min-width: 640px) { .newsletter-form { flex-direction: row; } }
     .newsletter-form input[type="email"] {
-      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      flex: 1; min-width: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(5, 10, 22, 0.9); color: var(--text-main); font-size: 14px; outline: none;
     }
     .consent-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
@@ -403,10 +420,10 @@
     /* ================= FULL POLICY READER MODAL ================= */
     .modal-overlay { position: fixed; inset: 0; background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .modal-box { width: min(700px, 100%); max-height: 86vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
+    .modal-box { width: min(720px, 100%); max-height: 86vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; }
     .modal-body h4 { font-size: 14px; color: var(--teal-light); margin: 14px 0 5px; }
-    .modal-body p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .modal-body p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.65; }
   </style>
 </head>
 <body data-bg="hero">
@@ -577,7 +594,7 @@
       <p class="lead">Search or filter across 11 categories covering accounts, KYC, deposits, daily plans, withdrawals, referrals, wallets, and security.</p>
 
       <div class="faq-search-bar">
-        <input type="search" id="faqSearch" placeholder="Search 100 FAQs (e.g., 6-digit withdrawal, add-funds flow, KYC, TxHash, 10-level)..." />
+        <input type="search" id="faqSearch" placeholder="Search FAQs (e.g., 6-digit withdrawal, add-funds flow, KYC, TxHash, 10-level)..." />
       </div>
 
       <div class="faq-cat-grid" id="faqCatGrid"></div>
@@ -588,13 +605,11 @@
             <strong id="activeCatTitle" style="font-size: 14.5px; color: var(--teal-light);">All Topics</strong>
             <span id="faqCountBadge" style="font-size: 11.5px; color: var(--text-muted);">100 Questions</span>
           </div>
-          <div class="faq-table-wrap">
-            <table class="faq-cards-table" aria-label="Frequently Asked Questions Table">
-              <tbody id="faqListContainer"></tbody>
-            </table>
-          </div>
+          <table class="faq-cards-table" aria-label="Frequently Asked Questions Table">
+            <tbody id="faqListContainer"></tbody>
+          </table>
           <div class="faq-pagination">
-            <span id="pageStatusText">Showing 1–6 of 100 Questions</span>
+            <span id="pageStatusText">Showing 1–6 of 100</span>
             <div class="page-btns" id="paginationControls"></div>
           </div>
         </div>
@@ -603,18 +618,12 @@
           <div style="font-size: 11px; font-weight: 800; color: var(--teal-light); letter-spacing: 0.7px; margin-bottom: 6px;">● SUPPORT AVAILABLE 24/7</div>
           <h3 style="font-size: 17px; margin-bottom: 8px;">Still Have a <span class="gold">Question?</span></h3>
           <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our support desk is ready to assist with account, payment, and verification queries.</p>
-          <a href="mailto:support@yourdomain.com" class="btn btn-gold" style="width: 100%;" data-admin-link="support">Contact Support →</a>
+          <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openRequestBox()">Submit a Request →</button>
         </aside>
-      </div>
-
-      <div class="faq-summary-strip">
-        <div class="sum-pill"><strong>Quick Answers</strong><span>Search &amp; card filters</span></div>
-        <div class="sum-pill"><strong>11 Categories</strong><span>Complete directory</span></div>
-        <div class="sum-pill"><strong>100 Questions</strong><span>Cleaned &amp; synced</span></div>
       </div>
     </section>
 
-    <section id="sec-09" data-bg="hero" data-scene="hero" style="border-bottom: none; text-align: center;">
+    <section id="sec-09" data-bg="referral" data-scene="referral" style="border-bottom: none; text-align: center;">
       <span class="sec-tag">09 • Get Started</span>
       <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
       <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or sign in to access your dashboard.</p>
@@ -625,7 +634,7 @@
     </section>
   </main>
 
-  <!-- FOOTER (CARD-STYLE UI + 15 LEGAL/TRUST MODALS + SUPPORT + NEWSLETTER) -->
+  <!-- FOOTER (CARD-STYLE UI + 15 LEGAL/TRUST MODALS + SUPPORT + REQUEST BOX + NEWSLETTER) -->
   <footer id="footer-support">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -662,10 +671,38 @@
             <div><strong>Contact Email</strong><small id="footerEmailDisplay">support@yourdomain.com</small></div>
             <button type="button" class="btn btn-teal btn-sm" id="copyEmailBtn">Copy</button>
           </div>
-          <button type="button" class="support-tile" style="background:rgba(5,10,22,0.78); font-family:inherit; cursor:pointer;" onclick="openPolicy('contact')">
-            <div style="text-align:left;"><strong>Submit a Request</strong><small>Ticket &amp; TxHash checklist</small></div>
+          <button type="button" class="support-tile" id="toggleRequestBtn" style="background:rgba(5,10,22,0.78); font-family:inherit; cursor:pointer;" aria-expanded="false" aria-controls="requestDrawerBox">
+            <div style="text-align:left;"><strong>Submit a Request</strong><small>Open support ticket form</small></div>
             <span style="color:var(--gold-light); font-weight:800;">›</span>
           </button>
+        </div>
+
+        <!-- REQUEST SUBMIT BOX (OPENS WHEN CLICKED) -->
+        <div class="request-drawer-box" id="requestDrawerBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13.5px; color:var(--gold-light);">Submit Support / Compliance Request</strong>
+            <button type="button" class="close-btn" id="closeRequestBtn" aria-label="Close Request Box">✕</button>
+          </div>
+          <form id="supportRequestForm">
+            <div class="req-grid">
+              <input type="text" class="req-input" id="reqAccountId" required placeholder="Account ID (e.g., CG-1024)" />
+              <input type="email" class="req-input" id="reqEmail" required placeholder="Registered Email" />
+              <select class="req-select" id="reqCategory">
+                <option value="Deposit / TxHash">Deposit / TxHash</option>
+                <option value="Withdrawal / 6-Digit PIN">Withdrawal / 6-Digit PIN</option>
+                <option value="KYC & Verification">KYC &amp; Verification</option>
+                <option value="2FA / Account Security">2FA / Account Security</option>
+                <option value="Referral & Leaderboard">Referral &amp; Leaderboard</option>
+                <option value="Legal / Policy Inquiry">Legal / Policy Inquiry</option>
+              </select>
+              <input type="text" class="req-input" id="reqTxHash" placeholder="TxHash / UTR (optional)" />
+              <textarea class="req-textarea" id="reqMessage" required placeholder="Describe your issue with network and timestamp (do not include passwords, OTPs, or PINs)."></textarea>
+            </div>
+            <div class="req-actions">
+              <button type="submit" class="btn btn-gold btn-sm">Submit Request →</button>
+              <span class="req-status" id="reqStatusMsg"></span>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -902,7 +939,7 @@
     function renderCatCards() {
       catGrid.innerHTML = faqCategories.map(c => {
         const count = c.id === 'all' ? faqData.length : faqData.filter(x => x.cat === c.id).length;
-        return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')"><div class="c-top"><span class="c-title">${c.label}</span></div><span class="c-count">${count} Questions</span></button>`;
+        return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')"><span class="c-title">${c.label}</span><span class="c-count">${count} Questions</span></button>`;
       }).join('');
     }
 
@@ -931,8 +968,8 @@
         const globalIndex = faqData.indexOf(item) + 1;
         const num = String(globalIndex).padStart(2, '0');
         return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
-          <td><span class="q-num">${num}</span></td>
-          <td><span class="cat-pill">${catLabelMap[item.cat]}</span></td>
+          <td class="faq-row-meta"><span class="q-num">${num}</span><span class="cat-pill" style="display:none;">${catLabelMap[item.cat]}</span></td>
+          <td style="display:none;"></td>
           <td>
             <button type="button" class="faq-q-btn" aria-expanded="${isOpen}">
               <span>${item.q}</span>
@@ -943,7 +980,22 @@
         </tr>`;
       }).join('');
 
-      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length} Questions`;
+      // Restore desktop category column on >=640px
+      const isMobile = window.innerWidth < 640;
+      listContainer.querySelectorAll('.faq-row-card').forEach((row, i) => {
+        const item = slice[i];
+        const tds = row.querySelectorAll('td');
+        if (!isMobile) {
+          tds[0].innerHTML = `<span class="q-num">${String(faqData.indexOf(item) + 1).padStart(2, '0')}</span>`;
+          tds[1].style.display = '';
+          tds[1].innerHTML = `<span class="cat-pill">${catLabelMap[item.cat]}</span>`;
+        } else {
+          tds[0].innerHTML = `<span class="q-num">${String(faqData.indexOf(item) + 1).padStart(2, '0')}</span><span class="cat-pill" style="display:inline-block;">${catLabelMap[item.cat]}</span>`;
+          tds[1].style.display = 'none';
+        }
+      });
+
+      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length}`;
       let btns = '';
       for (let p = 1; p <= totalPages; p++) {
         btns += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goFaqPage(${p})">${p}</button>`;
@@ -960,57 +1012,64 @@
 
     function goFaqPage(p) { currentPage = p; renderFaqList(); }
     faqSearchInput.addEventListener('input', () => { currentPage = 1; renderFaqList(); });
+    window.addEventListener('resize', renderFaqList);
     renderCatCards();
     renderFaqList();
 
-    // 15 Legal & Trust Pages (Footer Card-Style List + Modal Reader)
+    // 15 Legal & Trust Pages (Expanded content from legal package)
     const legalPagesList = [
       { key: 'privacy', file: 'privacy-policy.html', title: 'Privacy Policy', sections: [
-        { h: 'Categories of Information', p: 'We collect account and contact data, authentication/security telemetry, KYC/AML records where applicable, transaction/support metadata, and technical diagnostics.' },
-        { h: 'Purposes & Rights', p: 'Processed to authenticate users, maintain dashboard state, prevent fraud, and meet statutory retention duties. Deletion requests are subject to legal exemptions.' }
+        { h: 'Categories of Information', p: 'We collect account and contact data (email, mobile, preferences), authentication/security telemetry (timestamps, IP, device/browser, session logs), KYC/AML records where applicable, transaction/support metadata (ticket IDs, TxHashes, screenshots), and technical diagnostics.' },
+        { h: 'Purposes, Retention & Rights', p: 'Processed to authenticate users, maintain dashboard state, prevent fraud, deliver requested support, and meet statutory retention duties. Subject to verification and legal exemptions, users may request access, correction, or deletion.' }
       ]},
       { key: 'terms', file: 'terms.html', title: 'Terms & Conditions', sections: [
-        { h: 'Eligibility & Account Integrity', p: 'Users must meet legal age rules and maintain only one verified account unless authorized in writing.' },
-        { h: 'Prohibitions & Liability', p: 'Fraud, scraping, phishing, or unauthorized bots are prohibited. Platform liability is limited to the extent permitted by applicable law.' }
+        { h: 'Eligibility & Account Integrity', p: 'Users must be of legal age and maintain only one verified account unless authorized in writing. Sharing credentials, transferring accounts, or unauthorized bots are prohibited.' },
+        { h: 'Prohibitions, Suspension & Liability', p: 'Fraud, AML/TF violations, manipulation, phishing, scraping, or security bypass attempts can trigger suspension or freeze. Liability is limited to the maximum extent permitted by applicable law.' }
       ]},
       { key: 'risk', file: 'risk-disclosure.html', title: 'Risk Disclosure', sections: [
-        { h: 'Market & Network Risks', p: 'Digital assets carry high volatility, network congestion, forks, custody risks, and potential capital loss with no guaranteed returns.' }
+        { h: 'Market, Network & Custody Risks', p: 'Digital assets carry high volatility, liquidity shifts, network congestion, forks, reorgs, irreversible transfers, unsupported tokens, missing tags/memos, and cyber/phishing risks.' },
+        { h: 'No Guarantees', p: 'No fixed, assured, guaranteed, or risk-free returns are promised. Allocations are at your own discretion and risk.' }
       ]},
       { key: 'refund', file: 'refund-policy.html', title: 'Refund & Cancellation Policy', sections: [
-        { h: 'Irreversibility', p: 'Confirmed on-chain transfers cannot be reversed or refunded. Pending withdrawals may only be cancelled prior to processing or broadcast.' }
+        { h: 'Irreversibility & Cancellations', p: 'Confirmed on-chain transfers cannot be reversed or refunded. Withdrawals may be cancelled only while strictly pending prior to processing or network broadcast.' },
+        { h: 'Fees & Chargebacks', p: 'Network gas and disclosed charges are non-refundable once incurred. External chargebacks or reversals may trigger compliance holds and review.' }
       ]},
       { key: 'cookie', file: 'cookie-policy.html', title: 'Cookie Policy', sections: [
-        { h: 'Browser Storage', p: 'Strictly necessary cookies/local storage support authentication and sessions; blocking them can disrupt login and dashboard access.' }
+        { h: 'Storage Categories', p: 'Strictly necessary storage supports auth, sessions, and security; functional storage remembers UI preferences; diagnostics help detect errors and caching issues.' },
+        { h: 'Controls', p: 'Blocking strictly necessary cookies or local storage can prevent sign-in or degrade dashboard features.' }
       ]},
       { key: 'kyc', file: 'kyc-aml-policy.html', title: 'KYC & AML Policy', sections: [
-        { h: 'Verification & EDD', p: 'Identity verification, sanctions/fraud screening, and enhanced due diligence may apply before withdrawals or on unusual transfers.' }
+        { h: 'Verification & Review', p: 'Government ID, proof of address, liveness checks, or source-of-funds explanations may be required. Blurry, cropped, expired, or mismatched submissions can be rejected.' },
+        { h: 'Enhanced Due Diligence', p: 'Unusual or large transactions and risk matches can trigger enhanced due diligence, holds, or restrictions.' }
       ]},
       { key: 'tax', file: 'tax-tds-notice.html', title: 'Tax & TDS Notice', sections: [
-        { h: 'User Responsibility', p: 'Tracking transactions, reporting gains/losses, and meeting local tax or TDS obligations remain solely with the user.' }
+        { h: 'User Responsibility', p: 'Tracking transactions, reporting gains or losses, and meeting income tax, withholding, or TDS duties remain solely the user responsibility under local law.' }
       ]},
       { key: 'referral', file: 'referral-terms.html', title: 'Referral & Leaderboard Terms', sections: [
-        { h: 'Attribution & Audits', p: 'Multi-level commissions and weekly leaderboard rankings require qualifying verified activity and pass anti-abuse audits.' }
+        { h: 'Attribution & Cycles', p: 'Multi-level commissions and weekly leaderboard rankings require qualifying verified activity and pass audit checks.' },
+        { h: 'Anti-Abuse', p: 'Fake accounts, self-referrals, emulators, or manipulation forfeit rewards and may result in suspension.' }
       ]},
       { key: 'wallet', file: 'wallet-security-notice.html', title: 'Wallet & Custody Notice', sections: [
-        { h: 'Custody & Network Rules', p: 'Wrong chains, missing memos/tags, or unsupported tokens can cause permanent loss. Never share seed phrases or private keys.' }
+        { h: 'Custody Boundaries', p: 'Platform-managed balances follow system controls, while self-custody places private keys and seed phrases solely on the user.' },
+        { h: 'Loss Warnings', p: 'Incompatible networks, missing memos/tags, or unsupported tokens can cause permanent, unrecoverable loss.' }
       ]},
       { key: 'contact', file: 'contact.html', title: 'Contact & Support', sections: [
-        { h: 'Official Ticket Checklist', p: 'Include Account ID, masked email, TxHash, network, UTC/IST timestamp, and screenshots. Never send passwords, OTPs, or PINs.' }
+        { h: 'Official Ticket Format', p: 'Send Account ID, masked email, TxHash, network, UTC/IST timestamp, amount, and screenshots. Never attach private keys, seed phrases, passwords, OTPs, or 6-digit PINs.' }
       ]},
       { key: 'dispute', file: 'dispute-resolution.html', title: 'Dispute & Grievance Policy', sections: [
-        { h: 'Escalation Flow', p: 'Start with Tier 1 support, then escalate unresolved deposit/withdrawal/KYC tickets with your original ticket ID for Tier 2 review.' }
+        { h: 'Tier 1 & Tier 2 Escalation', p: 'Start with Tier 1 support; if a deposit, withdrawal hold, or KYC dispute remains unresolved, escalate with your original ticket ID for Tier 2 review.' }
       ]},
       { key: 'security', file: 'security-advisory.html', title: 'Anti-Phishing & Security Advisory', sections: [
-        { h: 'Safe Channels', p: 'Verify the exact domain before login. Staff never request seed phrases, OTPs, 6-digit PINs, or remote screen-sharing tools.' }
+        { h: 'Safe Habits', p: 'Verify the exact domain before login, enable 2FA and 6-digit PIN, and reject any request for seed phrases, OTPs, or remote screen-sharing tools.' }
       ]},
       { key: 'faq', file: 'faq.html', title: 'FAQ / Help Center', sections: [
-        { h: 'Directory Overview', p: 'All 100 cleaned FAQs are available in Section 08 above with search and 11 category filters.' }
+        { h: 'Help Directory', p: 'Use Section 08 above to search and filter all 100 cleaned questions across 11 categories.' }
       ]},
       { key: 'about', file: 'about.html', title: 'About / Vision & Mission', sections: [
-        { h: 'Operating Pillars', p: 'Built around clear documentation, layered security (2FA + 6-digit PIN), and centralized SITE_CONFIG governance.' }
+        { h: 'Three Operational Pillars', p: 'Clear documentation, layered security (2FA + 6-digit withdrawal PIN), and centralized SITE_CONFIG governance without guaranteed-return claims.' }
       ]},
       { key: 'status404', file: '404.html', title: '404 / Status Notice', sections: [
-        { h: 'Fallback Navigation', p: 'If a route is missing or under maintenance, return to the home page, dashboard, or footer legal hub.' }
+        { h: 'Fallback Routing', p: 'If a page is missing or under maintenance, return to the home page, dashboard, or footer legal hub.' }
       ]}
     ];
 
@@ -1040,15 +1099,48 @@
     function closePolicy() { modal.classList.remove('active'); }
     modal.addEventListener('click', (e) => { if (e.target === modal) closePolicy(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); }
+      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); closeRequestBox(); }
+    });
+
+    // Submit a Request Box Toggle & Submission
+    const requestBox = document.getElementById('requestDrawerBox');
+    const toggleRequestBtn = document.getElementById('toggleRequestBtn');
+    function openRequestBox() {
+      requestBox.classList.add('open');
+      toggleRequestBtn.setAttribute('aria-expanded', 'true');
+      requestBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('reqAccountId').focus();
+    }
+    function closeRequestBox() {
+      requestBox.classList.remove('open');
+      toggleRequestBtn.setAttribute('aria-expanded', 'false');
+    }
+    toggleRequestBtn.addEventListener('click', () => {
+      if (requestBox.classList.contains('open')) closeRequestBox();
+      else openRequestBox();
+    });
+    document.getElementById('closeRequestBtn').addEventListener('click', closeRequestBox);
+
+    document.getElementById('supportRequestForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const accId = document.getElementById('reqAccountId').value.trim();
+      const cat = document.getElementById('reqCategory').value;
+      const ticketId = 'TKT-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('reqStatusMsg').textContent = `Request logged (${ticketId}) for ${accId} under ${cat}. Send details to ${window.SITE_CONFIG.support.email} if email routing is required.`;
+      e.target.reset();
     });
 
     // Copy Email & Newsletter UI Feedback
     document.getElementById('copyEmailBtn').addEventListener('click', async () => {
       const email = window.SITE_CONFIG.support.email;
-      try { await navigator.clipboard.writeText(email); } catch (_) {}
-      document.getElementById('copyEmailBtn').textContent = 'Copied';
-      setTimeout(() => { document.getElementById('copyEmailBtn').textContent = 'Copy'; }, 1500);
+      const btn = document.getElementById('copyEmailBtn');
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = 'Copied';
+      } catch (_) {
+        btn.textContent = 'Copy Failed';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
     });
 
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
