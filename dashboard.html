@@ -312,7 +312,7 @@
 
     .support-box { background: var(--card-bg); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 18px; text-align: center; backdrop-filter: blur(14px); }
 
-    /* ================= FOOTER (CARD-STYLE UI + 50/50 LEGAL GRID) ================= */
+    /* ================= FOOTER (CARD-STYLE UI + 50/50 LEGAL GRID + CENTERED SOCIALS) ================= */
     footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 14px 28px; }
     @media (min-width: 640px) { footer { padding: 44px 22px 32px; } }
     .footer-inner { max-width: var(--max-w); margin: 0 auto; }
@@ -345,7 +345,7 @@
     }
     .status-pill.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--gold-light); }
 
-    /* 50/50 Split for 15 Legal & Trust Pages */
+    /* 50/50 Split for 14 Legal & Trust Pages */
     .legal-split-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 560px) { .legal-split-grid { grid-template-columns: 1fr 1fr; } }
     .legal-col { display: flex; flex-direction: column; gap: 8px; }
@@ -402,17 +402,19 @@
 
     .footer-meta-bar {
       margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      border-radius: 14px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
     }
-    .lang-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .lang-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
     .lang-wrap select {
       background: #070d1b; color: var(--text-main); border: 1px solid rgba(45, 212, 191, 0.35);
       border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
     }
 
-    .social-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .social-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .social-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; }
+    .social-icons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
     .social-icon-btn {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--teal-soft);
+      width: 38px; height: 38px; border-radius: 10px; background: var(--teal-soft);
       border: 1px solid rgba(45, 212, 191, 0.32); color: var(--teal-light);
       display: grid; place-items: center; text-decoration: none;
     }
@@ -426,11 +428,10 @@
     /* ================= FULL POLICY READER MODAL ================= */
     .modal-overlay { position: fixed; inset: 0; background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .modal-box { width: min(760px, 100%); max-height: 88vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
+    .modal-box { width: min(780px, 100%); max-height: 88vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; z-index: 2; }
     .modal-body h4 { font-size: 14.5px; color: var(--teal-light); margin: 16px 0 6px; }
-    .modal-body p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.72; }
-    .modal-body ul { margin: 0 0 12px 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.65; }
+    .modal-body p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.75; }
   </style>
 </head>
 <body data-bg="hero">
@@ -641,7 +642,7 @@
     </section>
   </main>
 
-  <!-- FOOTER (CARD-STYLE UI + OFFICIAL ANNOUNCEMENTS + 50/50 15 LEGAL PAGES + GENERAL QUERY BOX) -->
+  <!-- FOOTER -->
   <footer id="footer-support">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -662,7 +663,7 @@
         </div>
 
         <div class="f-card" id="footer-legal">
-          <div class="f-card-head"><span>Legal &amp; Trust Pages (15)</span><span class="status-pill gold">50/50</span></div>
+          <div class="f-card-head"><span>Legal &amp; Trust Pages (14)</span><span class="status-pill gold">50/50</span></div>
           <div class="legal-split-grid">
             <div class="legal-col" id="legalColLeft"></div>
             <div class="legal-col" id="legalColRight"></div>
@@ -687,7 +688,6 @@
           </button>
         </div>
 
-        <!-- GENERAL QUERY REQUEST BOX -->
         <div class="request-drawer-box" id="requestDrawerBox">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong style="font-size:13.5px; color:var(--gold-light);">General Query Help Desk</strong>
@@ -730,6 +730,7 @@
         <div class="newsletter-msg" id="newsletterMsg"></div>
       </div>
 
+      <!-- CENTERED LANGUAGE & SOCIAL ICONS -->
       <div class="footer-meta-bar">
         <div class="lang-wrap">
           <label for="langSelect">Language:</label>
@@ -737,13 +738,16 @@
             <option value="en" selected>English</option>
           </select>
         </div>
-        <div class="social-icons" aria-label="Social Media Links">
-          <a href="#" class="social-icon-btn" aria-label="Telegram" data-social="telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-          <a href="#" class="social-icon-btn" aria-label="X" data-social="x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="#" class="social-icon-btn" aria-label="Instagram" data-social="instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a href="#" class="social-icon-btn" aria-label="LinkedIn" data-social="linkedin"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
-          <a href="#" class="social-icon-btn" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
-          <a href="#" class="social-icon-btn" aria-label="WhatsApp" data-social="whatsapp"><svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></a>
+        <div class="social-block">
+          <span class="social-label">Follow Us</span>
+          <div class="social-icons" aria-label="Social Media Links">
+            <a href="#" class="social-icon-btn" aria-label="Telegram" data-social="telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="#" class="social-icon-btn" aria-label="X" data-social="x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram" data-social="instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn" data-social="linkedin"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+            <a href="#" class="social-icon-btn" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+            <a href="#" class="social-icon-btn" aria-label="WhatsApp" data-social="whatsapp"><svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></a>
+          </div>
         </div>
       </div>
 
@@ -1029,71 +1033,96 @@
     renderCatCards();
     renderFaqList();
 
-    // 15 Legal & Trust Pages (About Us & Vision & Mission separated; 404 removed; 50/50 split)
+    // 14 Legal & Trust Pages (FAQ / Help Center & 404 removed; About Us & Vision & Mission separated; 2x expanded)
     const legalPagesList = [
       { key: 'privacy', file: 'privacy-policy.html', title: 'Privacy Policy', sections: [
-        { h: 'Categories of Information', p: 'We collect account and contact details (email, mobile, country code, UI preferences), authentication telemetry (timestamps, IP, device/browser, session logs), KYC/AML verification records where applicable, transaction/support metadata, and technical diagnostics.' },
-        { h: 'Purposes, Retention & Rights', p: 'Information is processed to authenticate sessions, maintain dashboard state, prevent abuse, respond to inquiries, and satisfy statutory duties. Personal data is not sold to ad brokers. Verified access, correction, or deletion requests are honored subject to legal exemptions.' }
+        { h: 'Categories of Information Collected', p: 'We collect account and contact records (email address, mobile number, country code, display and notification preferences), authentication and security telemetry (sign-in timestamps, IP ranges, device/browser hints, session identifiers), KYC/AML verification artifacts where required, transaction and support metadata (ticket references, TxHashes, network names, unedited screenshots), and technical diagnostics.' },
+        { h: 'Lawful Processing & Non-Sale Commitment', p: 'Personal data is processed strictly to authenticate users, preserve dashboard state, prevent fraud and multi-account abuse, deliver requested support, and meet statutory duties. BRAND365 does not sell personal information to advertising brokers or unauthorized third parties.' },
+        { h: 'Retention, Encryption & Security Controls', p: 'Data in transit is protected with modern encryption, and access to sensitive records is restricted by role and audit logging. Retention periods align with operational necessity, dispute resolution windows, and applicable recordkeeping laws.' },
+        { h: 'User Rights & Verification', p: 'Subject to identity verification and legal exemptions, users may request access to account records, correction of inaccurate details, or account/data deletion through official support channels.' }
       ]},
       { key: 'terms', file: 'terms.html', title: 'Terms & Conditions', sections: [
-        { h: 'Eligibility & Single Account Integrity', p: 'Users must meet legal age requirements and maintain one verified account unless explicitly authorized. Credential sharing, account transfers, and unauthorized automation are strictly prohibited.' },
-        { h: 'Enforcement & Liability Limits', p: 'Fraud, AML/TF breaches, phishing, scraping, or security bypasses can result in suspension or freeze. Liability is limited to the maximum extent permitted by applicable law.' }
+        { h: 'Eligibility & Regional Compliance', p: 'Access to BRAND365 is limited to individuals who meet legal age requirements in their jurisdiction and are not barred by applicable laws, sanctions, or platform eligibility rules.' },
+        { h: 'Single Account Integrity', p: 'Participants must maintain one verified account unless explicitly authorized in writing. Sharing credentials, transferring accounts, impersonation, or operating unauthorized bots/scripts is strictly prohibited.' },
+        { h: 'Prohibited Conduct & Platform Integrity', p: 'Fraud, money-laundering facilitation, phishing, scraping, automated denial-of-service attempts, falsified verification documents, and interference with security controls are grounds for immediate action.' },
+        { h: 'Suspension, Freeze & Liability Limits', p: 'Accounts or features may be paused, restricted, or suspended during security investigations, compliance reviews, scheduled maintenance, or legal directives. To the maximum extent permitted by law, liability is limited to direct verified losses.' }
       ]},
       { key: 'risk', file: 'risk-disclosure.html', title: 'Risk Disclosure', sections: [
-        { h: 'Market, Network & Custody Risks', p: 'Digital assets carry high volatility, liquidity shifts, congestion, forks, reorgs, irreversible transfers, unsupported tokens, missing tags/memos, and cyber/phishing threats.' },
-        { h: 'No Guaranteed Returns', p: 'Nothing on this platform constitutes investment advice or guarantees fixed, assured, or risk-free returns.' }
+        { h: 'Market Volatility & Liquidity Risk', p: 'Digital assets can experience rapid, severe price swings and thin liquidity without warning. Historical charts, summaries, or prior cycles do not predict or guarantee future performance.' },
+        { h: 'Blockchain, Network & Settlement Risks', p: 'Transfers depend on third-party networks that can suffer congestion, fee spikes, forks, reorganizations, or temporary halts. Confirmed on-chain transactions are generally irreversible.' },
+        { h: 'Operational & User-Error Risks', p: 'Selecting an incompatible chain, omitting required memos or destination tags, sending unsupported tokens, or interacting with phishing clones can result in permanent loss of funds.' },
+        { h: 'No Financial Advice or Guarantees', p: 'Nothing on BRAND365 constitutes investment, legal, tax, or trading advice. No fixed, assured, guaranteed, or risk-free returns are promised.' }
       ]},
       { key: 'refund', file: 'refund-policy.html', title: 'Refund & Cancellation Policy', sections: [
-        { h: 'On-Chain Irreversibility', p: 'Confirmed blockchain transfers are irreversible and cannot be recalled or refunded. Pending withdrawal requests may be cancelled only prior to processing or broadcast.' },
-        { h: 'Fees & Chargebacks', p: 'Network gas and disclosed charges are non-refundable once incurred. Chargebacks or reversals may trigger compliance holds and review.' }
+        { h: 'Irreversibility of Confirmed Transfers', p: 'Once a digital asset transfer is broadcast and confirmed on a blockchain network, BRAND365 cannot reverse, recall, charge back, or refund the underlying asset.' },
+        { h: 'Withdrawal Cancellation Boundaries', p: 'Users may request cancellation of a withdrawal only while the request remains strictly pending prior to internal settlement processing or network broadcast.' },
+        { h: 'Fees & Non-Refundable Charges', p: 'Blockchain gas fees, third-party rail charges, and disclosed service fees are non-refundable once incurred, even if a downstream review or user error occurs.' },
+        { h: 'Chargebacks, Reversals & Holds', p: 'External payment reversals or disputed funding claims may trigger compliance reviews, balance holds, account restrictions, and audit cooperation.' }
       ]},
       { key: 'cookie', file: 'cookie-policy.html', title: 'Cookie Policy', sections: [
-        { h: 'Storage Categories', p: 'Strictly necessary storage supports auth, session integrity, and CSRF protection; functional storage remembers preferences; diagnostics help detect errors and cache issues.' },
-        { h: 'User Controls', p: 'Blocking strictly necessary cookies or local storage can prevent login, 2FA persistence, or dashboard functionality.' }
+        { h: 'Strictly Necessary Storage', p: 'Essential cookies and browser storage maintain authentication sessions, CSRF protections, security states, and core navigation across pages.' },
+        { h: 'Functional Preferences & Announcements', p: 'Functional storage preserves UI settings, selected filters, and dismissal states for notices so repeated visits remain consistent.' },
+        { h: 'Diagnostics & Caching Behavior', p: 'Limited diagnostic markers help identify rendering faults, stale CDN caches, and network timeouts without compromising account secrets.' },
+        { h: 'Browser Controls & Trade-Offs', p: 'Users may clear or block cookies in browser settings, but disabling strictly necessary storage can prevent sign-in, 2FA persistence, or dashboard loading.' }
       ]},
       { key: 'kyc', file: 'kyc-aml-policy.html', title: 'KYC & AML Policy', sections: [
-        { h: 'Verification & Review', p: 'Government ID, proof of address, liveness checks, and source-of-funds disclosures may be required. Blurry, cropped, expired, or mismatched documents can be rejected.' },
-        { h: 'Enhanced Due Diligence', p: 'Unusual activity, sanctions/risk flags, or large movements may trigger enhanced due diligence, holds, or reporting.' }
+        { h: 'Identity Verification Requirements', p: 'Depending on account tier, jurisdiction, and risk signals, users may be asked to submit government-issued ID, proof of address, liveness checks, or source-of-funds explanations.' },
+        { h: 'Common Rejection & Re-Submission Triggers', p: 'Submissions may be declined or returned for review due to glare, cropped edges, expired documents, mismatched names, or incomplete disclosures.' },
+        { h: 'Enhanced Due Diligence (EDD)', p: 'Unusual transaction velocity, high-value activity, linked-account anomalies, or sanctions/risk screening matches may trigger additional verification and temporary holds.' },
+        { h: 'Recordkeeping & Legal Cooperation', p: 'Verification logs and compliance records are retained in accordance with applicable AML obligations and lawful requests from authorized authorities.' }
       ]},
       { key: 'tax', file: 'tax-tds-notice.html', title: 'Tax & TDS Notice', sections: [
-        { h: 'Independent User Responsibility', p: 'Record-keeping, gains/losses reporting, and local income tax, withholding, or TDS obligations remain solely the user responsibility.' }
+        { h: 'Independent Reporting Duty', p: 'Users are solely responsible for maintaining transaction histories, calculating gains or losses, filing returns, and complying with local income tax, withholding, or TDS laws.' },
+        { h: 'Absence of Tax or Accounting Advice', p: 'Platform summaries, exports, or notices are informational only and do not replace a qualified chartered accountant or tax advisor.' },
+        { h: 'Jurisdictional Rules & Updates', p: 'Tax rates, deduction thresholds, and reporting formats vary by country and tax year and may change with statutory amendments.' },
+        { h: 'Audit Trail Preservation', p: 'Participants should export and archive timestamps, reference IDs, and TxHashes periodically for personal reconciliation.' }
       ]},
       { key: 'referral', file: 'referral-terms.html', title: 'Referral & Leaderboard Terms', sections: [
-        { h: 'Attribution & Cycles', p: 'Multi-level commissions and weekly leaderboard rankings depend on qualifying verified activity and post-cycle audits.' },
-        { h: 'Anti-Abuse Rules', p: 'Self-referrals, duplicate accounts, emulators, or manipulation forfeit rewards and may trigger suspension.' }
+        { h: 'Qualifying Attribution Rules', p: 'Multi-level referral commissions and weekly leaderboard standings apply only to genuine, verified accounts that meet published eligibility and activity criteria.' },
+        { h: 'Audit Windows & Tie-Breakers', p: 'Leaderboard rankings undergo review at cycle close before rewards or adjustments are finalized. Ties are resolved according to published contest or timestamp rules.' },
+        { h: 'Anti-Abuse & Forfeiture', p: 'Self-referrals, synthetic accounts, device farms, coordinated manipulation, or misleading promotions result in reward forfeiture and potential account suspension.' },
+        { h: 'Sponsor Lock & Program Changes', p: 'Referral relationships generally lock at registration. Program tiers, schedules, and terms may be updated with prior notice.' }
       ]},
       { key: 'wallet', file: 'wallet-security-notice.html', title: 'Wallet & Custody Notice', sections: [
-        { h: 'Custody Boundaries', p: 'Platform-managed balances follow system access controls; self-custody places private keys and seed phrases solely under user control.' },
-        { h: 'Loss Warnings', p: 'Incompatible chains, missing memos/tags, or unsupported tokens can cause permanent loss. We never ask for seed phrases or private keys.' }
+        { h: 'Custodial vs. Self-Custody Distinction', p: 'Platform-managed balances operate under system access controls and review policies, whereas self-custody places private keys, recovery phrases, and signing authority exclusively on the user.' },
+        { h: 'Zero Secret-Request Policy', p: 'BRAND365 never asks for seed phrases, private keys, passwords, OTPs, or 6-digit withdrawal PINs via email, chat, phone, or social media.' },
+        { h: 'Network, Memo/Tag & Token Boundaries', p: 'Always verify exact chain names, address prefixes, minimum thresholds, and memo/tag requirements before sending funds. Unsupported assets may be unrecoverable.' },
+        { h: 'Address Rotation & Verification', p: 'Deposit instructions and addresses can rotate for security or maintenance; always confirm the active screen immediately prior to transfer.' }
       ]},
       { key: 'contact', file: 'contact.html', title: 'Contact & Support', sections: [
-        { h: 'Official Intake', p: 'Submit general queries via the footer help desk or SITE_CONFIG support email. Include Account ID (if applicable), masked email, reference ID, and clear context.' },
-        { h: 'Prohibited Disclosures', p: 'Never send passwords, OTPs, 6-digit withdrawal PINs, backup codes, or seed phrases.' }
+        { h: 'Official Support Routing', p: 'Direct inquiries to the official support address configured in SITE_CONFIG or use the footer General Query Help Desk for non-settlement questions.' },
+        { h: 'Information That Speeds Up Review', p: 'Provide your Account ID (if applicable), masked email, relevant reference ID or TxHash, network name, UTC/IST timestamp, and clear unedited screenshots.' },
+        { h: 'Strictly Prohibited Attachments', p: 'Never include passwords, one-time codes, 6-digit withdrawal PINs, authenticator backup keys, or seed phrases in messages or attachments.' },
+        { h: 'Response Expectations', p: 'Ticket queues are prioritized by severity and completeness; submitting duplicate threads for the same inquiry can slow resolution.' }
       ]},
       { key: 'dispute', file: 'dispute-resolution.html', title: 'Dispute & Grievance Policy', sections: [
-        { h: 'Tier 1 & Tier 2 Escalation', p: 'Start with Tier 1 support; unresolved account, verification, or policy disputes may escalate with the original ticket ID for Tier 2 review.' }
+        { h: 'Tier 1 Help Desk Review', p: 'Initial account questions, UI/cache reports, and routine status checks are handled first by Tier 1 support with a ticket reference.' },
+        { h: 'Tier 2 Compliance Escalation', p: 'If a verification hold, policy interpretation, or account dispute remains unresolved after Tier 1 review, escalate with your original ticket ID and supporting evidence.' },
+        { h: 'Evidentiary Standards', p: 'Reviews rely on system logs, audit trails, compliance records, and verifiable transaction references rather than unsubstantiated claims.' },
+        { h: 'Good-Faith Resolution', p: 'Both parties are expected to communicate accurately and refrain from abusive conduct or bad-faith chargebacks during active reviews.' }
       ]},
       { key: 'security', file: 'security-advisory.html', title: 'Anti-Phishing & Security Advisory', sections: [
-        { h: 'Safe Habits', p: 'Verify the exact domain before signing in, maintain authenticator 2FA and your 6-digit withdrawal PIN, and reject remote screen-sharing or DM requests.' }
-      ]},
-      { key: 'faq', file: 'faq.html', title: 'FAQ / Help Center', sections: [
-        { h: '100-Question Directory', p: 'Use Section 08 above to search and filter all 100 cleaned FAQs across 11 categories. All answers remain subordinate to core legal disclosures.' }
+        { h: 'Domain & Bookmark Discipline', p: 'Confirm the exact domain spelling and TLS lock before entering credentials. Avoid logging in from sponsored search ads, unsolicited DMs, or forwarded links.' },
+        { h: 'Multi-Layer Account Defense', p: 'Use a unique password manager entry, enable authenticator-based 2FA, protect your 6-digit withdrawal PIN, and secure your underlying email account.' },
+        { h: 'Zero Remote-Access Rule', p: 'Official staff will never ask you to install AnyDesk, TeamViewer, screen-sharing extensions, or remote-control utilities.' },
+        { h: 'Incident Response Checklist', p: 'If compromise is suspected, immediately change credentials, revoke active sessions, rotate 2FA/PIN safeguards where possible, and notify support.' }
       ]},
       { key: 'about', file: 'about.html', title: 'About Us', sections: [
         { h: 'Who We Are', p: 'BRAND365 is a structured digital asset and account-management ecosystem designed for users who prioritize clarity, operational accountability, and layered security over noise and exaggerated claims. Every account action, balance state, verification step, and compliance notice is structured to stay legible before time or capital is committed.' },
-        { h: 'What This Platform Is — and Is Not', p: 'BRAND365 is a software and workflow interface for digital asset participation and account organization. It is not a licensed commercial bank, deposit-insured savings institution, registered investment advisor, or guarantor of fixed or risk-free returns.' },
+        { h: 'What This Platform Is — and Is Not', p: 'BRAND365 is a software and workflow interface for digital asset participation and account organization. It is not a licensed commercial bank, deposit-insured savings institution, registered investment advisor, broker-dealer offering personalized portfolio management, or guarantor of fixed or risk-free returns.' },
         { h: 'Core Architecture & Operational Principles', p: 'Governed centrally via SITE_CONFIG for consistent endpoints and metadata; explicit state visibility for balances, pending reviews, and confirmations; layered authorization combining 2FA and a 6-digit withdrawal PIN; and audit-ready references for faster reconciliation.' },
-        { h: 'User Journey & Governance', p: 'Users progress through onboarding, security hardening, verified funding, activity tracking, and controlled withdrawals under ongoing AML/KYC, anti-phishing, and Tier 1/Tier 2 escalation standards.' }
+        { h: 'User Journey, Governance & Support Philosophy', p: 'Users progress through onboarding, security hardening, verified funding, activity tracking, and controlled withdrawals under ongoing AML/KYC, anti-phishing, and Tier 1/Tier 2 escalation standards, backed by factual, secret-free support intake.' }
       ]},
       { key: 'vision', file: 'vision-mission.html', title: 'Vision & Mission', sections: [
         { h: 'Our Vision', p: 'To set a higher standard for everyday digital asset platforms where clarity, security hygiene, and verifiable accountability are the default—surviving stress through transparent rules, honest status signals, and disciplined separation between market risk and operations.' },
         { h: 'Our Mission', p: 'Deliver a resilient mobile-first and desktop-consistent workspace built on four commitments: radical readability in high-stakes flows, defense-in-depth account protection, rule-bound referral and leaderboard mechanics, and auditable Tier 1 to Tier 2 operations.' },
-        { h: 'Strategic Pillars & Roadmap', p: 'Zero-illusion transparency, mobile-first ergonomics without compromise, shared security responsibility, and sustainable compliance readiness—supported by stronger reconciliation tooling, granular session controls, and multi-channel SITE_CONFIG governance.' }
+        { h: 'Strategic Pillars in Practice', p: 'Zero-illusion transparency (no fabricated tickers or guaranteed-return slogans), mobile-first ergonomics without compromise, shared security responsibility, and sustainable compliance readiness across evolving frameworks.' },
+        { h: 'Long-Term Roadmap & Pledge', p: 'Prioritizing stronger reconciliation tooling, granular session and cooldown controls, faster policy cross-linking, and multi-channel SITE_CONFIG governance—paired with operational honesty regarding market risk.' }
       ]}
     ];
 
     const legalMap = Object.fromEntries(legalPagesList.map(p => [p.key, p]));
-    const leftCount = Math.ceil(legalPagesList.length / 2); // 8 left, 7 right (50/50 split)
+    const leftCount = Math.ceil(legalPagesList.length / 2); // 7 left, 7 right (50/50 split)
     document.getElementById('legalColLeft').innerHTML = legalPagesList.slice(0, leftCount).map(p => `
       <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
         <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
