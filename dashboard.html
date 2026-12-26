@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BRAND365 — Digital Asset Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #04070f;
+      --bg-navy: #091122;
+      --card-bg: rgba(10, 18, 34, 0.80);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --teal: #14b8a6;
+      --teal-light: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+    }
+
+    body { overflow-x: hidden; background: var(--bg-base); min-height: 100vh; line-height: 1.55; font-size: 15px; }
+
+    /* ================= PURE-CODE 3D ROTATING BACKGROUND STAGE ================= */
+    #bg-stage {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      perspective: 1100px;
+      background: radial-gradient(circle at 50% 12%, #0c1a32 0%, #050914 68%, #03050a 100%);
+    }
+
+    .wireframe-grid {
+      position: absolute; width: 240%; height: 240%; left: -70%; top: -30%;
+      background-image:
+        linear-gradient(to right, rgba(20, 184, 166, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.065) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: rotateX(65deg) translateZ(-150px);
+      animation: gridDrift 22s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: rotateX(65deg) translateY(0) translateZ(-150px); }
+      100% { transform: rotateX(65deg) translateY(46px) translateZ(-150px); }
+    }
+
+    .bg-aura {
+      position: absolute; width: min(480px, 92vw); height: min(480px, 92vw); border-radius: 50%;
+      top: 40%; left: 50%; transform: translate(-50%, -50%); filter: blur(95px); opacity: 0.34;
+      transition: background 0.9s ease;
+      background: radial-gradient(circle, var(--teal), var(--gold), transparent 70%);
+    }
+
+    .scene-3d {
+      position: absolute; top: 46%; left: 50%; width: min(430px, 88vw); height: min(430px, 88vw);
+      transform: translate(-50%, -50%); transform-style: preserve-3d; opacity: 0; transition: opacity 0.8s ease;
+    }
+
+    .scene-3d.active { opacity: 0.56; animation: rotate3DScene 24s ease-in-out infinite; }
+
+    @keyframes rotate3DScene {
+      0%   { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-16deg) rotateZ(0deg) scale(1); }
+      50%  { transform: translate(-50%, -50%) rotateX(-12deg) rotateY(16deg) rotateZ(4deg) scale(1.04); }
+      100% { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-16deg) rotateZ(0deg) scale(1); }
+    }
+
+    .scene-3d svg { width: 100%; height: 100%; filter: drop-shadow(0 0 24px rgba(20, 184, 166, 0.25)); }
+
+    body[data-bg="hero"] .bg-aura { background: radial-gradient(circle, #14b8a6, #f59e0b, transparent 70%); }
+    body[data-bg="vision"] .bg-aura { background: radial-gradient(circle, #0ea5e9, #14b8a6, transparent 70%); }
+    body[data-bg="services"] .bg-aura { background: radial-gradient(circle, #f59e0b, #14b8a6, transparent 70%); }
+    body[data-bg="fiat"] .bg-aura { background: radial-gradient(circle, #06b6d4, #f59e0b, transparent 70%); }
+    body[data-bg="how"] .bg-aura { background: radial-gradient(circle, #2dd4bf, #3b82f6, transparent 70%); }
+    body[data-bg="trust"] .bg-aura { background: radial-gradient(circle, #3b82f6, #14b8a6, transparent 70%); }
+    body[data-bg="referral"] .bg-aura { background: radial-gradient(circle, #f59e0b, #0ea5e9, transparent 70%); }
+    body[data-bg="faq"] .bg-aura { background: radial-gradient(circle, #14b8a6, #0284c7, transparent 70%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wireframe-grid, .scene-3d.active, .logo-spin { animation: none !important; }
+    }
+
+    /* ================= HEADER & RIGHT-SIDE MENU ================= */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(4, 7, 15, 0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-main); flex-shrink: 0; }
+
+    .logo-spin {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--teal), var(--gold), var(--teal-light), var(--teal));
+      padding: 2.5px; display: grid; place-items: center;
+      animation: logoRotate 7s linear infinite; box-shadow: 0 0 14px rgba(20, 184, 166, 0.35);
+    }
+
+    .logo-core {
+      width: 100%; height: 100%; border-radius: 50%; background: var(--bg-base);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--gold-light);
+    }
+
+    @keyframes logoRotate {
+      0% { transform: rotateY(0deg) rotateZ(0deg); }
+      100% { transform: rotateY(360deg) rotateZ(360deg); }
+    }
+
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-title span { color: var(--gold); }
+
+    .header-right { display: flex; align-items: center; gap: 7px; }
+
+    .menu-btn {
+      width: 38px; height: 38px; border-radius: 9px;
+      border: 1px solid rgba(45, 212, 191, 0.35); background: rgba(20, 184, 166, 0.1);
+      color: var(--text-main); font-size: 19px; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* ================= RIGHT-SIDE DRAWER (STICKY BOTTOM AUTH) ================= */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 4, 10, 0.74); backdrop-filter: blur(4px);
+      z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .right-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(300px, 84vw);
+      background: #070d1b; border-left: 1px solid rgba(45, 212, 191, 0.25); z-index: 90;
+      display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .right-drawer.open { transform: translateX(0); }
+
+    .drawer-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06); color: var(--text-main); font-size: 17px; cursor: pointer;
+    }
+
+    .drawer-scroll { flex: 1; overflow-y: auto; padding: 14px 16px; }
+    .drawer-links { display: flex; flex-direction: column; gap: 8px; }
+    .drawer-links a {
+      text-decoration: none; color: var(--text-main); padding: 11px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-links a:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal-light); }
+
+    .drawer-auth {
+      position: sticky; bottom: 0; flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      background: #070d1b; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= BUTTONS & RESPONSIVE LAYOUT ================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.16s ease; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25); }
+    .btn-teal { background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(45, 212, 191, 0.42); color: var(--teal-light); }
+    .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 8px; }
+
+    main { position: relative; z-index: 10; max-width: var(--max-w); margin: 0 auto; padding: 0 15px; }
+    section { padding: 40px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+    .sec-tag {
+      display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase; background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.32); color: var(--teal-light); margin-bottom: 12px;
+    }
+
+    h1 { font-size: clamp(26px, 6.8vw, 46px); line-height: 1.16; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(21px, 5.2vw, 32px); line-height: 1.22; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .gold { color: var(--gold-light); }
+    .teal { color: var(--teal-light); }
+    .lead { font-size: 14px; color: var(--text-muted); max-width: 680px; margin-bottom: 18px; }
+
+    .cta-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    @media (min-width: 480px) { .cta-group { flex-direction: row; flex-wrap: wrap; } }
+
+    .trust-strip { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #cbd5e1; }
+    @media (min-width: 640px) { section { padding: 54px 0; } main { padding: 0 22px; } .trust-strip { flex-direction: row; flex-wrap: wrap; gap: 10px 20px; } }
+    .trust-strip span::before { content: "✓ "; color: var(--teal-light); font-weight: 800; }
+
+    .grid-2, .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+
+    .glass-card {
+      background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px); border-radius: 14px; padding: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .badge-num { min-width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+    .b-teal { background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.42); color: var(--teal-light); }
+    .b-gold { background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.45); color: var(--gold-light); }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .card-text { font-size: 13.5px; color: var(--text-muted); }
+
+    .footer-jump-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--gold-light); text-decoration: none;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .footer-jump-link:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+    /* ================= FAQ CARDS-STYLE TABLE UI ================= */
+    .faq-search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .faq-search-bar input {
+      flex: 1; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(9, 16, 31, 0.92); color: var(--text-main); font-size: 14px; outline: none;
+    }
+
+    .faq-cat-grid {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 1fr); gap: 9px;
+      overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none;
+    }
+    .faq-cat-grid::-webkit-scrollbar { display: none; }
+    @media (min-width: 720px) { .faq-cat-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow-x: visible; } }
+    @media (min-width: 1020px) { .faq-cat-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .faq-cat-card {
+      background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+      padding: 11px 12px; text-align: left; color: var(--text-main); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .faq-cat-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(245, 158, 11, 0.14));
+    }
+    .faq-cat-card .c-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .faq-cat-card .c-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+    .faq-cat-card .c-count { font-size: 11px; color: var(--teal-light); font-weight: 700; }
+
+    .faq-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 900px) { .faq-layout { grid-template-columns: 1fr 290px; align-items: start; } }
+
+    .faq-panel { background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.2); border-radius: 15px; padding: 14px; backdrop-filter: blur(14px); }
+    .faq-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 8px; }
+
+    /* Cards-style table rows */
+    .faq-table-wrap { width: 100%; overflow-x: auto; }
+    .faq-cards-table { width: 100%; border-collapse: separate; border-spacing: 0 9px; min-width: 540px; }
+    .faq-row-card {
+      background: rgba(5, 10, 22, 0.82);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: box-shadow 0.18s ease;
+    }
+    .faq-row-card.open { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45); }
+    .faq-row-card td { padding: 12px 13px; vertical-align: top; }
+    .faq-row-card td:first-child { border-radius: 11px 0 0 11px; width: 64px; }
+    .faq-row-card td:nth-child(2) { width: 170px; }
+    .faq-row-card td:last-child { border-radius: 0 11px 11px 0; }
+
+    .q-num {
+      display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 6px;
+      border-radius: 7px; background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal-light); font-size: 11px; font-weight: 800;
+    }
+    .cat-pill {
+      display: inline-block; padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1;
+    }
+    .faq-q-btn {
+      width: 100%; background: none; border: none; color: var(--text-main);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700;
+    }
+    .q-toggle { color: var(--gold-light); font-size: 18px; font-weight: 800; flex-shrink: 0; line-height: 1; }
+    .q-toggle::before { content: "+"; }
+    .faq-row-card.open .q-toggle::before { content: "−"; }
+    .faq-a-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13px; color: var(--text-muted); display: none; }
+    .faq-row-card.open .faq-a-body { display: block; }
+
+    .faq-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--text-muted); }
+    .page-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .page-btn { min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .page-btn.active { background: var(--gold); border-color: var(--gold); color: #04070f; }
+
+    .support-box { background: var(--card-bg); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 18px; text-align: center; backdrop-filter: blur(14px); }
+    .faq-summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .sum-pill { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 11px 10px; text-align: center; }
+    .sum-pill strong { display: block; font-size: 13px; color: var(--gold-light); }
+    .sum-pill span { font-size: 11px; color: var(--text-muted); }
+
+    /* ================= FOOTER (CARD-STYLE UI MATCHING SCREENSHOTS) ================= */
+    footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 15px 28px; }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; }
+    .footer-brand { text-align: center; margin-bottom: 22px; }
+    .footer-brand .logo-spin { margin: 0 auto 8px; width: 42px; height: 42px; }
+
+    .footer-top-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 820px) { .footer-top-grid { grid-template-columns: 1fr 1fr; } }
+
+    .f-card {
+      background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 15px; padding: 15px; backdrop-filter: blur(14px);
+    }
+    .f-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 12px;
+    }
+
+    .ann-list { display: flex; flex-direction: column; gap: 9px; }
+    .ann-item {
+      background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .ann-item strong { display: block; font-size: 13px; color: var(--text-main); }
+    .ann-item span { font-size: 12px; color: var(--text-muted); }
+    .status-pill {
+      padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; flex-shrink: 0;
+      background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.35); color: var(--teal-light);
+    }
+    .status-pill.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--gold-light); }
+
+    .legal-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .legal-row-btn {
+      width: 100%; background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 11px 12px; color: var(--text-main); font-family: inherit;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left;
+    }
+    .legal-row-btn:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal-light); }
+    .legal-row-meta { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .support-card-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 720px) { .support-card-grid { grid-template-columns: repeat(3, 1fr); } }
+    .support-tile {
+      background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-decoration: none; color: var(--text-main);
+    }
+    .support-tile strong { display: block; font-size: 13px; }
+    .support-tile small { font-size: 11.5px; color: var(--text-muted); }
+
+    .newsletter-box {
+      margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: 15px; padding: 16px;
+    }
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    @media (min-width: 640px) { .newsletter-form { flex-direction: row; } }
+    .newsletter-form input[type="email"] {
+      flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 10, 22, 0.9); color: var(--text-main); font-size: 14px; outline: none;
+    }
+    .consent-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .consent-row input { margin-top: 3px; accent-color: var(--teal); }
+    .newsletter-msg { margin-top: 8px; font-size: 12px; color: var(--teal-light); min-height: 18px; }
+
+    .footer-meta-bar {
+      margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .lang-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .lang-wrap select {
+      background: #070d1b; color: var(--text-main); border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+    }
+
+    .social-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .social-icon-btn {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.32); color: var(--teal-light);
+      display: grid; place-items: center; text-decoration: none;
+    }
+    .social-icon-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .social-icon-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+    .footer-bottom { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: #64748b; }
+    .risk-box { font-size: 11.5px; color: #cbd5e1; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 12px; padding: 12px 14px; }
+    .bottom-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* ================= FULL POLICY READER MODAL ================= */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { width: min(700px, 100%); max-height: 86vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; }
+    .modal-body h4 { font-size: 14px; color: var(--teal-light); margin: 14px 0 5px; }
+    .modal-body p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+  </style>
+</head>
+<body data-bg="hero">
+
+  <!-- PURE-CODE CONTENT-AWARE 3D ROTATING BACKGROUND -->
+  <div id="bg-stage" aria-hidden="true">
+    <div class="wireframe-grid"></div>
+    <div class="bg-aura"></div>
+    <div class="scene-3d active" data-scene="hero"><svg viewBox="0 0 300 300" fill="none"><rect x="82" y="82" width="136" height="136" rx="22" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.08)"/><rect x="108" y="108" width="84" height="84" rx="14" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,0.08)"/><circle cx="150" cy="150" r="24" stroke="#2dd4bf" stroke-width="2"/><path d="M150 18V82M150 218V282M18 150H82M218 150H282M52 52L94 94M206 206L248 248M248 52L206 94M94 206L52 248" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="5 5"/></svg></div>
+    <div class="scene-3d" data-scene="vision"><svg viewBox="0 0 300 300" fill="none"><polygon points="150,36 234,84 234,178 150,226 66,178 66,84" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.06)"/><polyline points="66,84 150,132 234,84" stroke="#2dd4bf" stroke-width="1.6"/><line x1="150" y1="132" x2="150" y2="226" stroke="#2dd4bf" stroke-width="1.6"/><polygon points="150,94 202,123 202,181 150,210 98,181 98,123" stroke="#f59e0b" stroke-width="1.8" fill="rgba(245,158,11,0.08)"/></svg></div>
+    <div class="scene-3d" data-scene="services"><svg viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="112" stroke="#14b8a6" stroke-width="1.4" stroke-dasharray="6 6"/><circle cx="150" cy="150" r="74" stroke="#f59e0b" stroke-width="1.6"/><circle cx="150" cy="150" r="30" fill="rgba(20,184,166,0.14)" stroke="#2dd4bf" stroke-width="2"/><circle cx="150" cy="38" r="12" fill="#09101f" stroke="#f59e0b" stroke-width="2"/><circle cx="262" cy="150" r="12" fill="#09101f" stroke="#14b8a6" stroke-width="2"/><circle cx="150" cy="262" r="12" fill="#09101f" stroke="#f59e0b" stroke-width="2"/><circle cx="38" cy="150" r="12" fill="#09101f" stroke="#14b8a6" stroke-width="2"/></svg></div>
+    <div class="scene-3d" data-scene="fiat"><svg viewBox="0 0 300 300" fill="none"><polygon points="150,52 246,104 150,156 54,104" stroke="#2dd4bf" stroke-width="2" fill="rgba(20,184,166,0.08)"/><polygon points="150,104 246,156 150,208 54,156" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,0.08)"/><polygon points="150,156 246,208 150,260 54,208" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.06)"/></svg></div>
+    <div class="scene-3d" data-scene="how"><svg viewBox="0 0 300 300" fill="none"><path d="M58 212 L150 82 L242 212 Z" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="150" cy="82" r="24" fill="#09101f" stroke="#f59e0b" stroke-width="2"/><circle cx="58" cy="212" r="24" fill="#09101f" stroke="#14b8a6" stroke-width="2"/><circle cx="242" cy="212" r="24" fill="#09101f" stroke="#2dd4bf" stroke-width="2"/></svg></div>
+    <div class="scene-3d" data-scene="trust"><svg viewBox="0 0 300 300" fill="none"><path d="M150 36 L236 74 V148 C236 205 199 247 150 265 C101 247 64 205 64 148 V74 Z" stroke="#14b8a6" stroke-width="2.2" fill="rgba(20,184,166,0.07)"/><path d="M150 66 L209 94 V145 C209 187 183 218 150 232 C117 218 91 187 91 145 V94 Z" stroke="#f59e0b" stroke-width="1.8"/><polyline points="125,150 144,169 179,131" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="scene-3d" data-scene="referral"><svg viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="26" stroke="#f59e0b" stroke-width="2.2" fill="rgba(245,158,11,0.1)"/><line x1="150" y1="150" x2="68" y2="74" stroke="#14b8a6" stroke-width="1.6"/><line x1="150" y1="150" x2="232" y2="74" stroke="#14b8a6" stroke-width="1.6"/><line x1="150" y1="150" x2="64" y2="222" stroke="#f59e0b" stroke-width="1.6"/><line x1="150" y1="150" x2="236" y2="222" stroke="#f59e0b" stroke-width="1.6"/><circle cx="68" cy="74" r="15" stroke="#2dd4bf" stroke-width="2"/><circle cx="232" cy="74" r="15" stroke="#2dd4bf" stroke-width="2"/><circle cx="64" cy="222" r="15" stroke="#f59e0b" stroke-width="2"/><circle cx="236" cy="222" r="15" stroke="#f59e0b" stroke-width="2"/></svg></div>
+    <div class="scene-3d" data-scene="faq"><svg viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="96" stroke="#14b8a6" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="96" ry="38" stroke="#f59e0b" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="38" ry="96" stroke="#2dd4bf" stroke-width="1.5"/></svg></div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#sec-01" class="brand" data-admin-key="brand.homeUrl">
+        <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
+        <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
+      </a>
+      <div class="header-right">
+        <a href="auth.html#login" class="btn btn-teal btn-sm" data-admin-link="login">Login</a>
+        <a href="auth.html#register" class="btn btn-gold btn-sm" data-admin-link="register">Sign Up</a>
+        <button class="menu-btn" id="openDrawer" aria-label="Open Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RIGHT-SIDE NAVIGATION DRAWER (FINAL 4 LINKS + STICKY BOTTOM AUTH) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="right-drawer" id="rightDrawer" aria-label="Site Navigation">
+    <div class="drawer-top">
+      <div class="brand">
+        <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
+        <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
+      </div>
+      <button class="close-btn" id="closeDrawer" aria-label="Close Menu">✕</button>
+    </div>
+    <div class="drawer-scroll">
+      <nav class="drawer-links">
+        <a href="#sec-01" class="drawer-link">Home <span>→</span></a>
+        <a href="#sec-05" class="drawer-link">How It Works <span>→</span></a>
+        <a href="#sec-02" class="drawer-link">Overview &amp; Vision <span>→</span></a>
+        <a href="#footer-support" class="drawer-link">Contact &amp; Support <span>→</span></a>
+      </nav>
+    </div>
+    <div class="drawer-auth">
+      <a href="auth.html#login" class="btn btn-teal drawer-link" data-admin-link="login">Login</a>
+      <a href="auth.html#register" class="btn btn-gold drawer-link" data-admin-link="register">Create Account</a>
+    </div>
+  </aside>
+
+  <!-- MAIN LANDING SECTIONS (LIVE PRICE TICKER REMOVED) -->
+  <main>
+    <section id="sec-01" data-bg="hero" data-scene="hero">
+      <span class="sec-tag">01 • Digital Asset Ecosystem</span>
+      <h1>One Platform. <span class="gold">A World of Digital Assets.</span></h1>
+      <p class="lead">A secure, structured environment to access digital assets, manage supported payments, and follow every account action with clarity.</p>
+      <div class="cta-group">
+        <a href="auth.html#register" class="btn btn-gold" data-admin-link="register">Create Account →</a>
+        <a href="#sec-02" class="btn btn-teal">Explore Platform</a>
+      </div>
+      <div class="trust-strip">
+        <span>Verified access controls</span>
+        <span>Visible transaction states</span>
+        <span>24/7 support routing</span>
+      </div>
+    </section>
+
+    <section id="sec-02" data-bg="vision" data-scene="vision">
+      <span class="sec-tag">02 • Overview &amp; Vision</span>
+      <h2>A Smarter, More Connected <span class="gold">Digital Financial Future.</span></h2>
+      <p class="lead">Digital finance should feel structured, legible, and calm — not buried under pop-ups, noise, or guesswork. Built to bring digital asset access, clear documentation, and account-level controls into one disciplined experience.</p>
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-teal">01</div><div class="card-title">Clarity Before Speed</div></div><p class="card-text">Fast interfaces only matter when balances, statuses, and disclosures stay easy to verify.</p></div>
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-gold">02</div><div class="card-title">Consistency Across Devices</div></div><p class="card-text">The same hierarchy and accountability whether you check in for ten seconds or review full records.</p></div>
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-teal">03</div><div class="card-title">Accountability by Design</div></div><p class="card-text">Clear boundaries between market movement, verification checks, and user decisions.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Global Accessibility</div><p class="card-text">Easier navigation across regions, networks, and daily workflows.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Transparency &amp; Trust</div><p class="card-text">Visible transaction states, plain terms, and auditable history.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Connected Ecosystem</div><p class="card-text">Wallets, market views, and community tools working off one source of truth.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Responsible Digital Growth</div><p class="card-text">Informed participation backed by explicit risk context.</p></div>
+      </div>
+    </section>
+
+    <section id="sec-03" data-bg="services" data-scene="services">
+      <span class="sec-tag">03 • Quick Access Services</span>
+      <h2>Everything You Need, <span class="gold">One Tap Away.</span></h2>
+      <p class="lead">Core digital asset tools organized for fast mobile and desktop access.</p>
+      <div class="grid-3">
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Buy Crypto</div><p class="card-text">Explore supported digital assets and access available purchase options.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Sell Crypto</div><p class="card-text">Convert eligible holdings smoothly through transparent settlement steps.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Deposit</div><p class="card-text">Add funds via your header wallet balance trigger using supported methods.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Withdraw</div><p class="card-text">Request payouts for eligible balances with multi-factor confirmation.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Crypto Exchange</div><p class="card-text">Switch between supported pairs with visible conversion details.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Explore Markets</div><p class="card-text">Monitor live asset prices and 24-hour market movement in one place.</p></div>
+      </div>
+    </section>
+
+    <section id="sec-04" data-bg="fiat" data-scene="fiat">
+      <span class="sec-tag">04 • Crypto + INR / UPI</span>
+      <h2>Buy, Sell &amp; Convert <span class="teal">With Ease.</span></h2>
+      <p class="lead">A unified transaction layer connecting supported INR/UPI rails with digital asset workflows — subject to regional and network availability.</p>
+      <div class="grid-3">
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Crypto ↔ INR Conversion</div><p class="card-text">Clear conversion states between supported crypto assets and INR where active.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">UPI Payment Tracking</div><p class="card-text">Step-by-step status updates across initiated, pending review, and completed transfers.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Transparent Records</div><p class="card-text">Complete timestamped history of deposits, conversions, and withdrawals.</p></div>
+      </div>
+    </section>
+
+    <section id="sec-05" data-bg="how" data-scene="how">
+      <span class="sec-tag">05 • How It Works</span>
+      <h2>Your Complete Platform Journey <span class="gold">in Clear Steps.</span></h2>
+      <div class="grid-3">
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-teal">01</div><div class="card-title">Create Your Account</div></div><p class="card-text">Register with separate mobile and email verification, country-code selection, and OTP/2FA protection.</p></div>
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-gold">02</div><div class="card-title">Access Your Dashboard</div></div><p class="card-text">View your centered header balance, slide announcements, and five core navigation tabs in one screen.</p></div>
+        <div class="glass-card"><div class="card-head"><div class="badge-num b-teal">03</div><div class="card-title">Fund &amp; Transact</div></div><p class="card-text">Tap the balance + icon to add supported funds, track statuses, and manage eligible withdrawals.</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: 4 STRONG CARDS + FOOTER LEGAL LINK -->
+    <section id="sec-06" data-bg="trust" data-scene="trust">
+      <span class="sec-tag">06 • Trust &amp; Transparency</span>
+      <h2>Operational Safeguards <span class="teal">Built Into Every Step.</span></h2>
+      <p class="lead">Practical account and transfer controls designed to prevent avoidable mistakes.</p>
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-teal">01</div><div class="card-title">TxHash Tracking</div></div>
+          <p class="card-text">Every deposit, conversion, and payout keeps a clear status trail and transaction hash reference for audits and support reviews.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-gold">02</div><div class="card-title">2FA + 6-Digit PIN</div></div>
+          <p class="card-text">Dual authorization layers combine authenticator 2FA and a 6-digit withdrawal PIN so a signed-in session alone cannot move funds.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-teal">03</div><div class="card-title">Network/Tag Guard</div></div>
+          <p class="card-text">On-screen chain checks, minimum-deposit warnings, and memo/tag reminders help avoid wrong-network or unrecoverable transfers.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-gold">04</div><div class="card-title">Anti-Phishing Discipline</div></div>
+          <p class="card-text">Verify official domains, use ticket-ID support channels, and never share passwords, OTPs, PINs, seed phrases, or screen-share access.</p>
+        </div>
+      </div>
+      <a href="#footer-legal" class="footer-jump-link">Full legal &amp; compliance documents → Footer</a>
+    </section>
+
+    <section id="sec-07" data-bg="referral" data-scene="referral">
+      <span class="sec-tag">07 • Referral &amp; Leaderboard</span>
+      <h2>Share the Platform. <span class="gold">Grow the Community.</span></h2>
+      <p class="lead">Invite genuine participants with your personal referral link and follow weekly leaderboard standings tied to verified rules.</p>
+      <div class="grid-3">
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Direct Invite Flow</div><p class="card-text">Copy and share your personal referral link with clear multi-level team attribution.</p></div>
+        <div class="glass-card"><div class="card-title gold" style="margin-bottom:5px;">Fair Weekly Ranking</div><p class="card-text">Weekly leaderboard standings update against defined eligibility and review windows.</p></div>
+        <div class="glass-card"><div class="card-title teal" style="margin-bottom:5px;">Compliance First</div><p class="card-text">All referral participation remains subject to account verification and anti-abuse rules.</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: 100 CLEANED FAQS + 11 CATEGORY FILTER CARDS + SEARCH + PAGINATION (CARDS-STYLE TABLE) -->
+    <section id="sec-08" data-bg="faq" data-scene="faq">
+      <span class="sec-tag">08 • Frequently Asked Questions</span>
+      <h2>Everything You Need to Know <span class="gold">About the Platform.</span></h2>
+      <p class="lead">Search or filter across 11 categories covering accounts, KYC, deposits, daily plans, withdrawals, referrals, wallets, and security.</p>
+
+      <div class="faq-search-bar">
+        <input type="search" id="faqSearch" placeholder="Search 100 FAQs (e.g., 6-digit withdrawal, add-funds flow, KYC, TxHash, 10-level)..." />
+      </div>
+
+      <div class="faq-cat-grid" id="faqCatGrid"></div>
+
+      <div class="faq-layout">
+        <div class="faq-panel">
+          <div class="faq-panel-head">
+            <strong id="activeCatTitle" style="font-size: 14.5px; color: var(--teal-light);">All Topics</strong>
+            <span id="faqCountBadge" style="font-size: 11.5px; color: var(--text-muted);">100 Questions</span>
+          </div>
+          <div class="faq-table-wrap">
+            <table class="faq-cards-table" aria-label="Frequently Asked Questions Table">
+              <tbody id="faqListContainer"></tbody>
+            </table>
+          </div>
+          <div class="faq-pagination">
+            <span id="pageStatusText">Showing 1–6 of 100 Questions</span>
+            <div class="page-btns" id="paginationControls"></div>
+          </div>
+        </div>
+
+        <aside class="support-box">
+          <div style="font-size: 11px; font-weight: 800; color: var(--teal-light); letter-spacing: 0.7px; margin-bottom: 6px;">● SUPPORT AVAILABLE 24/7</div>
+          <h3 style="font-size: 17px; margin-bottom: 8px;">Still Have a <span class="gold">Question?</span></h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our support desk is ready to assist with account, payment, and verification queries.</p>
+          <a href="mailto:support@yourdomain.com" class="btn btn-gold" style="width: 100%;" data-admin-link="support">Contact Support →</a>
+        </aside>
+      </div>
+
+      <div class="faq-summary-strip">
+        <div class="sum-pill"><strong>Quick Answers</strong><span>Search &amp; card filters</span></div>
+        <div class="sum-pill"><strong>11 Categories</strong><span>Complete directory</span></div>
+        <div class="sum-pill"><strong>100 Questions</strong><span>Cleaned &amp; synced</span></div>
+      </div>
+    </section>
+
+    <section id="sec-09" data-bg="hero" data-scene="hero" style="border-bottom: none; text-align: center;">
+      <span class="sec-tag">09 • Get Started</span>
+      <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
+      <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or sign in to access your dashboard.</p>
+      <div class="cta-group" style="justify-content: center;">
+        <a href="auth.html#register" class="btn btn-gold" data-admin-link="register">Create Account →</a>
+        <a href="auth.html#login" class="btn btn-teal" data-admin-link="login">Login to Account</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (CARD-STYLE UI + 15 LEGAL/TRUST MODALS + SUPPORT + NEWSLETTER) -->
+  <footer id="footer-support">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
+        <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">Modern Digital Asset Ecosystem — Built for Clarity &amp; Control.</p>
+      </div>
+
+      <div class="footer-top-grid">
+        <div class="f-card">
+          <div class="f-card-head"><span>Official Announcements</span><span class="status-pill">Status</span></div>
+          <div class="ann-list">
+            <div class="ann-item"><div><strong>Platform Updates</strong><span>Mobile &amp; web account workflows active.</span></div><span class="status-pill">Live</span></div>
+            <div class="ann-item"><div><strong>Important Notices</strong><span>2FA &amp; 6-digit withdrawal PIN guidance.</span></div><span class="status-pill gold">Security</span></div>
+            <div class="ann-item"><div><strong>Service Announcements</strong><span>Weekly referral &amp; leaderboard tracking.</span></div><span class="status-pill">Active</span></div>
+            <div class="ann-item"><div><strong>Maintenance Updates</strong><span>Core systems monitored around the clock.</span></div><span class="status-pill">Operational</span></div>
+          </div>
+        </div>
+
+        <div class="f-card" id="footer-legal">
+          <div class="f-card-head"><span>Legal &amp; Trust Pages (15)</span><span class="status-pill gold">Docs</span></div>
+          <div class="legal-list" id="legalRowsContainer"></div>
+        </div>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span>Support &amp; Contact</span><span class="status-pill">24/7 Desk</span></div>
+        <div class="support-card-grid">
+          <a href="mailto:support@yourdomain.com" class="support-tile" data-admin-link="support">
+            <div><strong>Contact Support</strong><small>Reach our help desk anytime</small></div>
+            <span style="color:var(--gold-light); font-weight:800;">›</span>
+          </a>
+          <div class="support-tile">
+            <div><strong>Contact Email</strong><small id="footerEmailDisplay">support@yourdomain.com</small></div>
+            <button type="button" class="btn btn-teal btn-sm" id="copyEmailBtn">Copy</button>
+          </div>
+          <button type="button" class="support-tile" style="background:rgba(5,10,22,0.78); font-family:inherit; cursor:pointer;" onclick="openPolicy('contact')">
+            <div style="text-align:left;"><strong>Submit a Request</strong><small>Ticket &amp; TxHash checklist</small></div>
+            <span style="color:var(--gold-light); font-weight:800;">›</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="newsletter-box">
+        <div class="f-card-head" style="margin-bottom:4px;"><span>Newsletter Updates</span><span class="status-pill gold">Alerts</span></div>
+        <p style="font-size:13px; color:var(--text-muted);">Subscribe for platform notices, policy updates, and security advisories.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" required placeholder="Enter your email address" />
+          <button type="submit" class="btn btn-gold">Subscribe →</button>
+        </form>
+        <label class="consent-row">
+          <input type="checkbox" id="newsletterConsent" required />
+          <span>By subscribing, you agree to receive email updates. You can unsubscribe at any time.</span>
+        </label>
+        <div class="newsletter-msg" id="newsletterMsg"></div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div class="lang-wrap">
+          <label for="langSelect">Language:</label>
+          <select id="langSelect">
+            <option value="en" selected>English</option>
+          </select>
+        </div>
+        <div class="social-icons" aria-label="Social Media Links">
+          <a href="#" class="social-icon-btn" aria-label="Telegram" data-social="telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="#" class="social-icon-btn" aria-label="X" data-social="x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" class="social-icon-btn" aria-label="Instagram" data-social="instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" class="social-icon-btn" aria-label="LinkedIn" data-social="linkedin"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+          <a href="#" class="social-icon-btn" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+          <a href="#" class="social-icon-btn" aria-label="WhatsApp" data-social="whatsapp"><svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="risk-box">
+          <strong>Risk Disclaimer:</strong> Crypto assets and digital asset activities carry market risk, including price volatility and potential loss of capital. Nothing on this site is investment advice or a guaranteed return.
+        </div>
+        <div class="bottom-bar">
+          <span id="copyrightText">© 2026 BRAND365. All Rights Reserved.</span>
+          <a href="#sec-01" class="btn btn-teal btn-sm">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL POLICY READER MODAL -->
+  <div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size: 16.5px; color: var(--gold-light);">Policy Document</h3>
+        <button class="close-btn" id="closePolicyBtn" onclick="closePolicy()" aria-label="Close Policy">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Central Admin-Ready Config (Change brand/email here once domain is ready)
+    window.SITE_CONFIG = Object.assign({
+      brand: { nameHtml: 'BRAND<span>365</span>', plainName: 'BRAND365', logoText: 'B', homeUrl: '#sec-01' },
+      support: { email: 'support@yourdomain.com', url: 'mailto:support@yourdomain.com' },
+      auth: { loginUrl: 'auth.html#login', registerUrl: 'auth.html#register' },
+      socials: { telegram: '#', x: '#', instagram: '#', linkedin: '#', facebook: '#', whatsapp: '#' }
+    }, window.SITE_CONFIG || {});
+
+    (function applySiteConfig(cfg) {
+      document.querySelectorAll('[data-admin-key="brand.name"]').forEach(el => { el.innerHTML = cfg.brand.nameHtml; });
+      document.querySelectorAll('[data-admin-key="brand.logoText"]').forEach(el => { el.textContent = cfg.brand.logoText; });
+      document.querySelectorAll('[data-admin-key="brand.homeUrl"]').forEach(el => { el.href = cfg.brand.homeUrl; });
+      document.querySelectorAll('[data-admin-link="support"]').forEach(el => { el.href = cfg.support.url; });
+      document.querySelectorAll('[data-admin-link="login"]').forEach(el => { el.href = cfg.auth.loginUrl; });
+      document.querySelectorAll('[data-admin-link="register"]').forEach(el => { el.href = cfg.auth.registerUrl; });
+      document.getElementById('footerEmailDisplay').textContent = cfg.support.email;
+      document.getElementById('copyrightText').textContent = `© 2026 ${cfg.brand.plainName}. All Rights Reserved.`;
+      document.querySelectorAll('[data-social]').forEach(el => {
+        const key = el.getAttribute('data-social');
+        if (cfg.socials[key]) el.href = cfg.socials[key];
+      });
+    })(window.SITE_CONFIG);
+
+    // Drawer Controls + Escape Key
+    const drawer = document.getElementById('rightDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const toggleDrawer = (show) => { drawer.classList.toggle('open', show); backdrop.classList.toggle('open', show); };
+    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+
+    // Content-Aware 3D Scene Switcher
+    const sceneLayers = document.querySelectorAll('.scene-3d');
+    const bgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        document.body.setAttribute('data-bg', entry.target.getAttribute('data-bg'));
+        const sceneKey = entry.target.getAttribute('data-scene');
+        sceneLayers.forEach(layer => layer.classList.toggle('active', layer.getAttribute('data-scene') === sceneKey));
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('section[data-scene]').forEach(sec => bgObserver.observe(sec));
+
+    // 11 PDF Categories + 100 Cleaned FAQs
+    const faqCategories = [
+      { id: 'all', label: 'All Topics' },
+      { id: 'general', label: 'General & Platform Basics' },
+      { id: 'account', label: 'Account, Registration & Login' },
+      { id: 'kyc', label: 'KYC & Compliance' },
+      { id: 'deposits', label: 'Deposits & Crypto Payments' },
+      { id: 'plans', label: 'Daily Plans, Staking & Returns' },
+      { id: 'withdrawals', label: 'Withdrawals & Security' },
+      { id: 'referral', label: 'Multi-Level Referral & Leaderboard' },
+      { id: 'wallets', label: 'Wallets, Addresses & Blockchain Rules' },
+      { id: 'ux', label: 'Notifications, Slide Notice & Dashboard UX' },
+      { id: 'mgmt', label: 'Account Management, Legal, Taxes & Support' },
+      { id: 'extra', label: 'Extra Coverage: Plans, Networks, Audits & Disputes' }
+    ];
+
+    const catLabelMap = Object.fromEntries(faqCategories.map(c => [c.id, c.label]));
+
+    const faqData = [
+      { cat: 'general', q: 'What is this website about?', a: 'It brings together account access, plans, deposits, withdrawals, referrals, and support in one place.' },
+      { cat: 'general', q: 'Does crypto investing carry risk?', a: 'Yes, market volatility and network risks always exist; only commit capital that fits your risk tolerance.' },
+      { cat: 'general', q: 'Is this a bank or a guaranteed-return service?', a: 'No, it is a digital platform, and no investment guarantees fixed profits.' },
+      { cat: 'general', q: 'Can I manage my entire account from a mobile browser?', a: 'Yes, login, the dashboard, deposits, withdrawals, and support work on mobile browsers.' },
+      { cat: 'general', q: 'Which countries or regions can join?', a: 'Availability depends on local laws and platform eligibility rules.' },
+      { cat: 'general', q: 'Can I review the vision, mission, and policies before signing up?', a: 'Yes, the vision, mission, risk disclosure, and policy pages are linked on the home page and footer.' },
+      { cat: 'account', q: 'How do I create an account?', a: 'Open the registration page, enter your email, mobile number with country code, password, and accept the terms.' },
+      { cat: 'account', q: 'Can I open two accounts with one email or phone number?', a: 'No, security and audit policies limit users to one verified account.' },
+      { cat: 'account', q: 'What should I do if the OTP or login email does not arrive?', a: 'Check Spam or Promotions, tap Resend after 60 seconds, and verify your email spelling.' },
+      { cat: 'account', q: 'How do I turn on 2FA or an authenticator app?', a: 'Save your backup codes in security settings first, then activate 2FA.' },
+      { cat: 'account', q: 'What if I forget my password?', a: 'Request a reset link through Forgot Password and set a new strong password.' },
+      { cat: 'account', q: 'Why could an account be locked or suspended?', a: 'Repeated failed logins, suspicious IP activity, or policy violations can trigger a security lock.' },
+      { cat: 'account', q: 'Why does my session log out automatically?', a: 'Sessions can expire after inactivity or when signing in from another device.' },
+      { cat: 'account', q: 'What if my registration confirmation link expires?', a: 'Request a fresh verification email or ask support to reissue activation.' },
+      { cat: 'kyc', q: 'Why is KYC required?', a: 'It supports identity verification, fraud prevention, and compliance obligations.' },
+      { cat: 'kyc', q: 'Which documents are needed for KYC?', a: 'A valid ID document, proof of address, and a clear selfie or liveness check.' },
+      { cat: 'kyc', q: 'How long does KYC approval take?', a: 'Usually a few hours to 24-48 hours depending on review volume.' },
+      { cat: 'kyc', q: 'Why might KYC be rejected?', a: 'Blurry photos, cropped edges, name mismatches, or expired documents.' },
+      { cat: 'kyc', q: 'Can I withdraw without completing KYC?', a: 'Usually no; KYC is normally required before withdrawals are enabled.' },
+      { cat: 'kyc', q: 'Can extra checks happen after KYC approval?', a: 'Yes, large or unusual transactions can trigger additional security verification.' },
+      { cat: 'deposits', q: 'How do I make a deposit?', a: 'Open Deposits on the dashboard, choose the coin and network, and send to the displayed address and tag if required.' },
+      { cat: 'deposits', q: 'What happens if I send crypto on the wrong network?', a: 'Network mismatches can make recovery difficult or impossible.' },
+      { cat: 'deposits', q: 'What should I watch for with coins that require a Memo or Tag?', a: 'Missing or wrong tags can delay crediting or send the deposit to manual review.' },
+      { cat: 'deposits', q: 'How long does a deposit take to credit?', a: 'Processing depends on required blockchain confirmations and can take from minutes to longer.' },
+      { cat: 'deposits', q: 'What if I send less than the minimum deposit?', a: 'Under-minimum transfers may fail to auto-credit or face recovery limits stated on the deposit screen.' },
+      { cat: 'deposits', q: 'Who pays deposit fees?', a: 'Senders pay blockchain gas fees, and any applicable platform fee is shown beforehand.' },
+      { cat: 'deposits', q: 'Should I save the TxHash after depositing?', a: 'Yes, the transaction hash is the primary reference for delays or audits.' },
+      { cat: 'deposits', q: 'Can I send funds directly from an exchange?', a: 'Yes, as long as the asset, network, and withdrawal rules match.' },
+      { cat: 'plans', q: 'When does a plan become active?', a: 'Once payment confirms, the plan activates and appears on your dashboard.' },
+      { cat: 'plans', q: 'How are daily returns calculated?', a: 'Status updates follow the schedule and terms listed on each plan card.' },
+      { cat: 'plans', q: 'Are daily returns reinvested automatically?', a: 'That depends on the plan option; auto-compounding adds to the cycle, otherwise payouts reflect per balance rules.' },
+      { cat: 'plans', q: 'Can I close a plan before the lock-in period ends?', a: 'Early exit or closure during lock-in is typically restricted or subject to stated terms.' },
+      { cat: 'plans', q: 'What happens to principal when a plan ends?', a: 'Under the plan terms, principal either returns to your available balance or moves to the next cycle.' },
+      { cat: 'plans', q: 'Where can I track balances and profits?', a: 'Your dashboard and portfolio sections display current balances and recorded history.' },
+      { cat: 'plans', q: 'Are live market prices and charts always exact?', a: 'Minor differences of a few seconds can occur due to feed sources and caching.' },
+      { cat: 'plans', q: 'Which time zone governs daily return updates?', a: 'Crediting follows the scheduled cutoff shown in the plan or dashboard rules.' },
+      { cat: 'plans', q: 'How many active plans can I run at once?', a: 'You can hold one or multiple plans within account and tier limits.' },
+      { cat: 'withdrawals', q: 'How do I submit a withdrawal?', a: 'Enter the destination wallet address, amount, and 6-digit PIN in Withdrawals, then submit.' },
+      { cat: 'withdrawals', q: 'Why is a 6-digit withdrawal PIN required?', a: 'It adds a second authorization layer so a signed-in session alone cannot move funds.' },
+      { cat: 'withdrawals', q: 'How long do withdrawals take?', a: 'Timing varies based on automated checks, network load, or manual security review.' },
+      { cat: 'withdrawals', q: 'How is the withdrawal fee determined?', a: 'It reflects network congestion plus any disclosed withdrawal fee.' },
+      { cat: 'withdrawals', q: 'Why could a withdrawal stay pending or get rejected?', a: 'Incomplete KYC, invalid addresses, low balance, or security flags can delay or reject requests.' },
+      { cat: 'withdrawals', q: 'Can I cancel a withdrawal request?', a: 'Only while it remains pending before processing or broadcast.' },
+      { cat: 'withdrawals', q: 'How do minimum and maximum withdrawal limits work?', a: 'Per-transaction and daily caps follow security and liquidity rules.' },
+      { cat: 'withdrawals', q: 'Can I withdraw immediately to a newly added wallet address?', a: 'New addresses may trigger a cooldown period or extra verification.' },
+      { cat: 'withdrawals', q: 'What if I forget my withdrawal PIN?', a: 'Complete identity, 2FA/email verification, and support review to reset it.' },
+      { cat: 'referral', q: 'How does a referral link work?', a: 'Rewards accrue according to program rules when invited users complete qualifying actions.' },
+      { cat: 'referral', q: 'How does the 10-level referral system work?', a: 'Qualifying activity from direct referrals (Level 1) through Level 10 calculates commissions by configured tier rates.' },
+      { cat: 'referral', q: 'Is the commission rate the same on every level?', a: 'No, rates are typically structured differently across levels.' },
+      { cat: 'referral', q: 'When is a referral considered active?', a: 'After completing registration, verification, and any minimum plan or deposit requirement.' },
+      { cat: 'referral', q: 'When is referral bonus credited?', a: 'After qualifying conditions are met and verified.' },
+      { cat: 'referral', q: 'How are weekly leaderboard rankings decided?', a: 'Rankings reflect verified referral counts or qualifying volume within the active week.' },
+      { cat: 'referral', q: 'When and how are leaderboard rewards paid?', a: 'After the week closes and audit checks finish, rewards credit to the designated balance or bonus section.' },
+      { cat: 'referral', q: 'What happens with fake or self-referrals?', a: 'Invalid accounts can forfeit rewards and face suspension.' },
+      { cat: 'referral', q: 'Can my referral sponsor be changed later?', a: 'No, sponsor relationships generally lock at registration.' },
+      { cat: 'wallets', q: 'What is the difference between custodial and self-custody wallets?', a: 'Platform-managed wallets follow system access controls, while self-custody leaves key and seed management solely to you.' },
+      { cat: 'wallets', q: 'Will the platform ever ask for my seed phrase or private key?', a: 'Never; do not share your seed phrase or private key with anyone.' },
+      { cat: 'wallets', q: 'Why can a deposit address change between visits?', a: 'Security rotations or network updates can refresh addresses, so always verify what is on screen.' },
+      { cat: 'wallets', q: 'Why is my balance still not updated after a Confirmed blockchain status?', a: 'Indexer sync or confirmation thresholds can lag; share the TxHash with support.' },
+      { cat: 'wallets', q: 'Why do low-gas transactions get stuck?', a: 'Miners or validators prioritize higher-fee transactions during congestion.' },
+      { cat: 'wallets', q: 'Are unsupported tokens recoverable?', a: 'Generally no, or only under limited manual conditions if technically possible.' },
+      { cat: 'ux', q: 'What appears in the home-screen slide notice?', a: 'Network alerts, new plan launches, security reminders, and key announcements.' },
+      { cat: 'ux', q: 'Can I turn off email and in-app alerts?', a: 'Security and OTP notices remain active; promotional alerts can be adjusted in settings.' },
+      { cat: 'ux', q: 'Why does refreshing sometimes show stale numbers?', a: 'Browser or CDN caching can briefly delay updates; refresh or clear cache.' },
+      { cat: 'ux', q: 'What does the plus icon near the dashboard balance do?', a: 'It opens the quick deposit or add-funds flow.' },
+      { cat: 'ux', q: 'What if display scaling or contrast looks off?', a: 'Reset browser zoom, clear cached assets, and check system display settings.' },
+      { cat: 'mgmt', q: 'How do I change my registered email or phone number?', a: 'Submit a request via settings or support after security and identity checks.' },
+      { cat: 'mgmt', q: 'How do I permanently close or deactivate my account?', a: 'Clear any pending balances or obligations first, then request closure through support.' },
+      { cat: 'mgmt', q: 'What should I do first if my account is compromised?', a: 'Reset your password and 2FA immediately, sign out active sessions, check your PIN, and notify support.' },
+      { cat: 'mgmt', q: 'Who is responsible for taxes and TDS?', a: 'Reporting, taxes, and any applicable TDS remain the user\'s responsibility under local law.' },
+      { cat: 'mgmt', q: 'How do I avoid phishing and fake support?', a: 'Use only official domains and in-app/email channels; admins never ask for PINs, passwords, or OTPs.' },
+      { cat: 'mgmt', q: 'How do I file a ticket or dispute?', a: 'Include your account ID, issue summary, TxHash if applicable, timestamp, amount, and screenshots.' },
+      { cat: 'extra', q: 'Can I fund plans using different supported coins?', a: 'Where supported, conversion terms are detailed on the plan page.' },
+      { cat: 'extra', q: 'What should I check before choosing a plan?', a: 'Duration, lock-in rules, risk disclosures, fees, and withdrawal terms.' },
+      { cat: 'extra', q: 'Does past performance guarantee future results?', a: 'No, historical figures never guarantee future outcomes.' },
+      { cat: 'extra', q: 'When does slippage or price fluctuation matter?', a: 'During conversions or market-linked calculations.' },
+      { cat: 'extra', q: 'Can deposits or withdrawals pause during network upgrades?', a: 'Yes, forks or chain maintenance can temporarily halt transfers.' },
+      { cat: 'extra', q: 'What is the safest way to match a network?', a: 'Confirm the exact chain name on both your sending wallet and the deposit screen.' },
+      { cat: 'extra', q: 'Can I verify a transaction publicly?', a: 'Yes, paste the TxHash into a block explorer to inspect confirmations.' },
+      { cat: 'extra', q: 'What happens with double-spends or stuck transactions?', a: 'Status stays pending until the network confirms or drops the transfer.' },
+      { cat: 'extra', q: 'Can I split a withdrawal into smaller batches?', a: 'Yes, subject to limits, fees, and security checks.' },
+      { cat: 'extra', q: 'What should a new user do first?', a: 'Verify the account, enable 2FA and withdrawal PIN, read policies, and start carefully.' },
+      { cat: 'extra', q: 'Can referral commissions be withdrawn right away?', a: 'Subject to referral balance rules, minimum limits, and verification.' },
+      { cat: 'extra', q: 'Do inactive referrals generate bonuses?', a: 'No, qualifying activity is required for eligibility.' },
+      { cat: 'extra', q: 'Where can I view team counts and levels?', a: 'Referral and network views summarize counts by level.' },
+      { cat: 'extra', q: 'How are ties on the weekly leaderboard resolved?', a: 'Tie-breakers follow the published contest or timing rules.' },
+      { cat: 'extra', q: 'Do promo codes or bonuses have separate rules?', a: 'Yes, eligibility, caps, and withdrawal conditions can differ per campaign.' },
+      { cat: 'extra', q: 'How can I limit unnecessary profile exposure?', a: 'Share only what verification requires and avoid posting account details publicly.' },
+      { cat: 'extra', q: 'Do login alerts show device or session details?', a: 'When available, alerts note timing, browser or device hints, and general location.' },
+      { cat: 'extra', q: 'Is it safe to access my account on public Wi-Fi?', a: 'No, avoid logins and transfers on shared or unsecured networks.' },
+      { cat: 'extra', q: 'Can browser extensions create security risks?', a: 'Yes, untrusted extensions can interfere with clipboard data or sessions.' },
+      { cat: 'extra', q: 'How do I prevent clipboard hijack attacks?', a: 'Always verify the opening and closing characters of pasted wallet addresses.' },
+      { cat: 'extra', q: 'Is my account at risk if my email is compromised?', a: 'Yes, immediately rotate email credentials, passwords, and 2FA.' },
+      { cat: 'extra', q: 'What is the scope of the refund policy?', a: 'Confirmed on-chain transfers are generally irreversible; exceptions follow posted policy terms.' },
+      { cat: 'extra', q: 'How are chargebacks or unauthorized claims reviewed?', a: 'Reviews rely on account logs, KYC records, and transaction evidence.' },
+      { cat: 'extra', q: 'Can service terms change due to legal requirements?', a: 'Yes, updates can follow applicable laws and regulatory directives.' },
+      { cat: 'extra', q: 'Where are platform updates announced?', a: 'In the slide notice, official channels, and update sections.' },
+      { cat: 'extra', q: 'Will support ever ask for screen-sharing tools?', a: 'No, treat any remote-access or screen-share request as suspicious.' },
+      { cat: 'extra', q: 'What details speed up a support response?', a: 'Account ID, issue category, TxHash if relevant, and clear screenshots.' },
+      { cat: 'extra', q: 'What is the core rule for a safe experience?', a: 'Stick to official links, keep 2FA and your withdrawal PIN active, and evaluate risks before investing.' }
+    ];
+
+    let currentCat = 'all', currentPage = 1;
+    const perPage = 6;
+    const catGrid = document.getElementById('faqCatGrid');
+    const listContainer = document.getElementById('faqListContainer');
+    const pageControls = document.getElementById('paginationControls');
+    const activeCatTitle = document.getElementById('activeCatTitle');
+    const faqCountBadge = document.getElementById('faqCountBadge');
+    const pageStatusText = document.getElementById('pageStatusText');
+    const faqSearchInput = document.getElementById('faqSearch');
+
+    function renderCatCards() {
+      catGrid.innerHTML = faqCategories.map(c => {
+        const count = c.id === 'all' ? faqData.length : faqData.filter(x => x.cat === c.id).length;
+        return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')"><div class="c-top"><span class="c-title">${c.label}</span></div><span class="c-count">${count} Questions</span></button>`;
+      }).join('');
+    }
+
+    function selectFaqCat(catId) { currentCat = catId; currentPage = 1; renderCatCards(); renderFaqList(); }
+
+    function renderFaqList() {
+      const q = faqSearchInput.value.toLowerCase().trim();
+      const filtered = faqData.filter(item => (currentCat === 'all' || item.cat === currentCat) && (!q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)));
+      activeCatTitle.textContent = catLabelMap[currentCat] || 'All Topics';
+      faqCountBadge.textContent = `${filtered.length} Questions`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const slice = filtered.slice(start, start + perPage);
+
+      if (!slice.length) {
+        listContainer.innerHTML = `<tr class="faq-row-card"><td colspan="3" style="border-radius:11px; color:#94a3b8;">No matching questions found. Try another keyword.</td></tr>`;
+        pageStatusText.textContent = 'Showing 0 results';
+        pageControls.innerHTML = '';
+        return;
+      }
+
+      listContainer.innerHTML = slice.map((item, idx) => {
+        const isOpen = idx === 0;
+        const globalIndex = faqData.indexOf(item) + 1;
+        const num = String(globalIndex).padStart(2, '0');
+        return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
+          <td><span class="q-num">${num}</span></td>
+          <td><span class="cat-pill">${catLabelMap[item.cat]}</span></td>
+          <td>
+            <button type="button" class="faq-q-btn" aria-expanded="${isOpen}">
+              <span>${item.q}</span>
+              <span class="q-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-body">${item.a}</div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length} Questions`;
+      let btns = '';
+      for (let p = 1; p <= totalPages; p++) {
+        btns += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goFaqPage(${p})">${p}</button>`;
+      }
+      pageControls.innerHTML = btns;
+    }
+
+    listContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-q-btn');
+      if (!btn) return;
+      const row = btn.closest('.faq-row-card');
+      btn.setAttribute('aria-expanded', String(row.classList.toggle('open')));
+    });
+
+    function goFaqPage(p) { currentPage = p; renderFaqList(); }
+    faqSearchInput.addEventListener('input', () => { currentPage = 1; renderFaqList(); });
+    renderCatCards();
+    renderFaqList();
+
+    // 15 Legal & Trust Pages (Footer Card-Style List + Modal Reader)
+    const legalPagesList = [
+      { key: 'privacy', file: 'privacy-policy.html', title: 'Privacy Policy', sections: [
+        { h: 'Categories of Information', p: 'We collect account and contact data, authentication/security telemetry, KYC/AML records where applicable, transaction/support metadata, and technical diagnostics.' },
+        { h: 'Purposes & Rights', p: 'Processed to authenticate users, maintain dashboard state, prevent fraud, and meet statutory retention duties. Deletion requests are subject to legal exemptions.' }
+      ]},
+      { key: 'terms', file: 'terms.html', title: 'Terms & Conditions', sections: [
+        { h: 'Eligibility & Account Integrity', p: 'Users must meet legal age rules and maintain only one verified account unless authorized in writing.' },
+        { h: 'Prohibitions & Liability', p: 'Fraud, scraping, phishing, or unauthorized bots are prohibited. Platform liability is limited to the extent permitted by applicable law.' }
+      ]},
+      { key: 'risk', file: 'risk-disclosure.html', title: 'Risk Disclosure', sections: [
+        { h: 'Market & Network Risks', p: 'Digital assets carry high volatility, network congestion, forks, custody risks, and potential capital loss with no guaranteed returns.' }
+      ]},
+      { key: 'refund', file: 'refund-policy.html', title: 'Refund & Cancellation Policy', sections: [
+        { h: 'Irreversibility', p: 'Confirmed on-chain transfers cannot be reversed or refunded. Pending withdrawals may only be cancelled prior to processing or broadcast.' }
+      ]},
+      { key: 'cookie', file: 'cookie-policy.html', title: 'Cookie Policy', sections: [
+        { h: 'Browser Storage', p: 'Strictly necessary cookies/local storage support authentication and sessions; blocking them can disrupt login and dashboard access.' }
+      ]},
+      { key: 'kyc', file: 'kyc-aml-policy.html', title: 'KYC & AML Policy', sections: [
+        { h: 'Verification & EDD', p: 'Identity verification, sanctions/fraud screening, and enhanced due diligence may apply before withdrawals or on unusual transfers.' }
+      ]},
+      { key: 'tax', file: 'tax-tds-notice.html', title: 'Tax & TDS Notice', sections: [
+        { h: 'User Responsibility', p: 'Tracking transactions, reporting gains/losses, and meeting local tax or TDS obligations remain solely with the user.' }
+      ]},
+      { key: 'referral', file: 'referral-terms.html', title: 'Referral & Leaderboard Terms', sections: [
+        { h: 'Attribution & Audits', p: 'Multi-level commissions and weekly leaderboard rankings require qualifying verified activity and pass anti-abuse audits.' }
+      ]},
+      { key: 'wallet', file: 'wallet-security-notice.html', title: 'Wallet & Custody Notice', sections: [
+        { h: 'Custody & Network Rules', p: 'Wrong chains, missing memos/tags, or unsupported tokens can cause permanent loss. Never share seed phrases or private keys.' }
+      ]},
+      { key: 'contact', file: 'contact.html', title: 'Contact & Support', sections: [
+        { h: 'Official Ticket Checklist', p: 'Include Account ID, masked email, TxHash, network, UTC/IST timestamp, and screenshots. Never send passwords, OTPs, or PINs.' }
+      ]},
+      { key: 'dispute', file: 'dispute-resolution.html', title: 'Dispute & Grievance Policy', sections: [
+        { h: 'Escalation Flow', p: 'Start with Tier 1 support, then escalate unresolved deposit/withdrawal/KYC tickets with your original ticket ID for Tier 2 review.' }
+      ]},
+      { key: 'security', file: 'security-advisory.html', title: 'Anti-Phishing & Security Advisory', sections: [
+        { h: 'Safe Channels', p: 'Verify the exact domain before login. Staff never request seed phrases, OTPs, 6-digit PINs, or remote screen-sharing tools.' }
+      ]},
+      { key: 'faq', file: 'faq.html', title: 'FAQ / Help Center', sections: [
+        { h: 'Directory Overview', p: 'All 100 cleaned FAQs are available in Section 08 above with search and 11 category filters.' }
+      ]},
+      { key: 'about', file: 'about.html', title: 'About / Vision & Mission', sections: [
+        { h: 'Operating Pillars', p: 'Built around clear documentation, layered security (2FA + 6-digit PIN), and centralized SITE_CONFIG governance.' }
+      ]},
+      { key: 'status404', file: '404.html', title: '404 / Status Notice', sections: [
+        { h: 'Fallback Navigation', p: 'If a route is missing or under maintenance, return to the home page, dashboard, or footer legal hub.' }
+      ]}
+    ];
+
+    const legalMap = Object.fromEntries(legalPagesList.map(p => [p.key, p]));
+    document.getElementById('legalRowsContainer').innerHTML = legalPagesList.map(p => `
+      <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
+        <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
+        <span style="color:var(--gold-light); font-weight:800;">›</span>
+      </button>
+    `).join('');
+
+    const modal = document.getElementById('policyModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openPolicy(key) {
+      const doc = legalMap[key];
+      if (!doc) return;
+      modalTitle.textContent = doc.title;
+      modalBody.innerHTML =
+        `<p style="font-size:11.5px; color:#94a3b8;">${doc.file} • Last Updated: 2026</p>` +
+        doc.sections.map(s => `<h4>${s.h}</h4><p>${s.p}</p>`).join('') +
+        `<p style="font-size:12px; color:#2dd4bf; margin-top:14px;">Support Contact: ${window.SITE_CONFIG.support.email}</p>`;
+      modal.classList.add('active');
+    }
+
+    function closePolicy() { modal.classList.remove('active'); }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closePolicy(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); }
+    });
+
+    // Copy Email & Newsletter UI Feedback
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      const email = window.SITE_CONFIG.support.email;
+      try { await navigator.clipboard.writeText(email); } catch (_) {}
+      document.getElementById('copyEmailBtn').textContent = 'Copied';
+      setTimeout(() => { document.getElementById('copyEmailBtn').textContent = 'Copy'; }, 1500);
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      document.getElementById('newsletterMsg').textContent = `Saved locally for launch sync: ${email}`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
