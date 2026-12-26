@@ -312,7 +312,7 @@
 
     .support-box { background: var(--card-bg); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 18px; text-align: center; backdrop-filter: blur(14px); }
 
-    /* ================= FOOTER (CARD-STYLE UI MATCHING SCREENSHOTS) ================= */
+    /* ================= FOOTER (CARD-STYLE UI + 50/50 LEGAL GRID) ================= */
     footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 14px 28px; }
     @media (min-width: 640px) { footer { padding: 44px 22px 32px; } }
     .footer-inner { max-width: var(--max-w); margin: 0 auto; }
@@ -320,7 +320,7 @@
     .footer-brand .logo-spin { margin: 0 auto 8px; width: 42px; height: 42px; }
 
     .footer-top-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
-    @media (min-width: 820px) { .footer-top-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 860px) { .footer-top-grid { grid-template-columns: 0.85fr 1.15fr; } }
 
     .f-card {
       background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.22);
@@ -345,14 +345,19 @@
     }
     .status-pill.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--gold-light); }
 
-    .legal-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    /* 50/50 Split for 15 Legal & Trust Pages */
+    .legal-split-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .legal-split-grid { grid-template-columns: 1fr 1fr; } }
+    .legal-col { display: flex; flex-direction: column; gap: 8px; }
+
     .legal-row-btn {
       width: 100%; background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px; padding: 11px 12px; color: var(--text-main); font-family: inherit;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left;
+      border-radius: 11px; padding: 10px 12px; color: var(--text-main); font-family: inherit;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left;
     }
     .legal-row-btn:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal-light); }
-    .legal-row-meta { font-size: 11px; color: var(--text-muted); display: block; }
+    .legal-row-btn strong { font-size: 12.5px; display: block; }
+    .legal-row-meta { font-size: 10.5px; color: var(--text-muted); display: block; }
 
     .support-card-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 720px) { .support-card-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -364,9 +369,9 @@
     .support-tile strong { display: block; font-size: 13px; }
     .support-tile small { font-size: 11.5px; color: var(--text-muted); word-break: break-all; }
 
-    /* Inline Request Box (opens when Submit a Request is tapped) */
+    /* General Query Ticket Box */
     .request-drawer-box {
-      display: none; margin-top: 12px; background: rgba(5, 10, 22, 0.9);
+      display: none; margin-top: 12px; background: rgba(5, 10, 22, 0.92);
       border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 14px;
     }
     .request-drawer-box.open { display: block; }
@@ -377,6 +382,7 @@
       background: #070d1b; color: var(--text-main); font-family: inherit; font-size: 13.5px; outline: none;
     }
     .req-textarea { min-height: 88px; resize: vertical; grid-column: 1 / -1; }
+    .req-note { font-size: 11.5px; color: var(--gold-light); margin-top: 8px; }
     .req-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
     .req-status { font-size: 12.5px; color: var(--teal-light); }
 
@@ -420,10 +426,11 @@
     /* ================= FULL POLICY READER MODAL ================= */
     .modal-overlay { position: fixed; inset: 0; background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .modal-box { width: min(720px, 100%); max-height: 86vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; }
-    .modal-body h4 { font-size: 14px; color: var(--teal-light); margin: 14px 0 5px; }
-    .modal-body p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.65; }
+    .modal-box { width: min(760px, 100%); max-height: 88vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; z-index: 2; }
+    .modal-body h4 { font-size: 14.5px; color: var(--teal-light); margin: 16px 0 6px; }
+    .modal-body p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.72; }
+    .modal-body ul { margin: 0 0 12px 18px; color: #cbd5e1; font-size: 13.5px; line-height: 1.65; }
   </style>
 </head>
 <body data-bg="hero">
@@ -457,7 +464,7 @@
     </div>
   </header>
 
-  <!-- RIGHT-SIDE NAVIGATION DRAWER (FINAL 4 LINKS + STICKY BOTTOM AUTH) -->
+  <!-- RIGHT-SIDE NAVIGATION DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="right-drawer" id="rightDrawer" aria-label="Site Navigation">
     <div class="drawer-top">
@@ -550,7 +557,7 @@
       </div>
     </section>
 
-    <!-- SECTION 06: 4 STRONG CARDS + FOOTER LEGAL LINK -->
+    <!-- SECTION 06: 4 CARDS + FOOTER LEGAL LINK -->
     <section id="sec-06" data-bg="trust" data-scene="trust">
       <span class="sec-tag">06 • Trust &amp; Transparency</span>
       <h2>Operational Safeguards <span class="teal">Built Into Every Step.</span></h2>
@@ -587,7 +594,7 @@
       </div>
     </section>
 
-    <!-- SECTION 08: 100 CLEANED FAQS + 11 CATEGORY FILTER CARDS + SEARCH + PAGINATION (CARDS-STYLE TABLE) -->
+    <!-- SECTION 08: 100 CLEANED FAQS + 11 CATEGORY FILTER CARDS + SEARCH + PAGINATION -->
     <section id="sec-08" data-bg="faq" data-scene="faq">
       <span class="sec-tag">08 • Frequently Asked Questions</span>
       <h2>Everything You Need to Know <span class="gold">About the Platform.</span></h2>
@@ -617,13 +624,13 @@
         <aside class="support-box">
           <div style="font-size: 11px; font-weight: 800; color: var(--teal-light); letter-spacing: 0.7px; margin-bottom: 6px;">● SUPPORT AVAILABLE 24/7</div>
           <h3 style="font-size: 17px; margin-bottom: 8px;">Still Have a <span class="gold">Question?</span></h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our support desk is ready to assist with account, payment, and verification queries.</p>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our help desk is ready to assist with general inquiries, account guidance, and policy questions.</p>
           <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openRequestBox()">Submit a Request →</button>
         </aside>
       </div>
     </section>
 
-    <section id="sec-09" data-bg="referral" data-scene="referral" style="border-bottom: none; text-align: center;">
+    <section id="sec-09" data-bg="vision" data-scene="vision" style="border-bottom: none; text-align: center;">
       <span class="sec-tag">09 • Get Started</span>
       <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
       <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or sign in to access your dashboard.</p>
@@ -634,7 +641,7 @@
     </section>
   </main>
 
-  <!-- FOOTER (CARD-STYLE UI + 15 LEGAL/TRUST MODALS + SUPPORT + REQUEST BOX + NEWSLETTER) -->
+  <!-- FOOTER (CARD-STYLE UI + OFFICIAL ANNOUNCEMENTS + 50/50 15 LEGAL PAGES + GENERAL QUERY BOX) -->
   <footer id="footer-support">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -647,16 +654,19 @@
         <div class="f-card">
           <div class="f-card-head"><span>Official Announcements</span><span class="status-pill">Status</span></div>
           <div class="ann-list">
-            <div class="ann-item"><div><strong>Platform Updates</strong><span>Mobile &amp; web account workflows active.</span></div><span class="status-pill">Live</span></div>
-            <div class="ann-item"><div><strong>Important Notices</strong><span>2FA &amp; 6-digit withdrawal PIN guidance.</span></div><span class="status-pill gold">Security</span></div>
-            <div class="ann-item"><div><strong>Service Announcements</strong><span>Weekly referral &amp; leaderboard tracking.</span></div><span class="status-pill">Active</span></div>
-            <div class="ann-item"><div><strong>Maintenance Updates</strong><span>Core systems monitored around the clock.</span></div><span class="status-pill">Operational</span></div>
+            <div class="ann-item"><div><strong>Platform Updates</strong><span>Production web &amp; mobile workflows active on verified endpoints.</span></div><span class="status-pill">Live</span></div>
+            <div class="ann-item"><div><strong>Important Notices</strong><span>2FA, withdrawal PIN controls, and official-domain verification required.</span></div><span class="status-pill gold">Security</span></div>
+            <div class="ann-item"><div><strong>Service Announcements</strong><span>Weekly referral &amp; leaderboard cycles tracked with automated audit checks.</span></div><span class="status-pill">Active</span></div>
+            <div class="ann-item"><div><strong>Maintenance Updates</strong><span>Core systems operating normally; scheduled maintenance posted in advance.</span></div><span class="status-pill">Operational</span></div>
           </div>
         </div>
 
         <div class="f-card" id="footer-legal">
-          <div class="f-card-head"><span>Legal &amp; Trust Pages (15)</span><span class="status-pill gold">Docs</span></div>
-          <div class="legal-list" id="legalRowsContainer"></div>
+          <div class="f-card-head"><span>Legal &amp; Trust Pages (15)</span><span class="status-pill gold">50/50</span></div>
+          <div class="legal-split-grid">
+            <div class="legal-col" id="legalColLeft"></div>
+            <div class="legal-col" id="legalColRight"></div>
+          </div>
         </div>
       </div>
 
@@ -672,34 +682,34 @@
             <button type="button" class="btn btn-teal btn-sm" id="copyEmailBtn">Copy</button>
           </div>
           <button type="button" class="support-tile" id="toggleRequestBtn" style="background:rgba(5,10,22,0.78); font-family:inherit; cursor:pointer;" aria-expanded="false" aria-controls="requestDrawerBox">
-            <div style="text-align:left;"><strong>Submit a Request</strong><small>Open support ticket form</small></div>
+            <div style="text-align:left;"><strong>Submit a Request</strong><small>General query help desk form</small></div>
             <span style="color:var(--gold-light); font-weight:800;">›</span>
           </button>
         </div>
 
-        <!-- REQUEST SUBMIT BOX (OPENS WHEN CLICKED) -->
+        <!-- GENERAL QUERY REQUEST BOX -->
         <div class="request-drawer-box" id="requestDrawerBox">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="font-size:13.5px; color:var(--gold-light);">Submit Support / Compliance Request</strong>
+            <strong style="font-size:13.5px; color:var(--gold-light);">General Query Help Desk</strong>
             <button type="button" class="close-btn" id="closeRequestBtn" aria-label="Close Request Box">✕</button>
           </div>
           <form id="supportRequestForm">
             <div class="req-grid">
-              <input type="text" class="req-input" id="reqAccountId" required placeholder="Account ID (e.g., CG-1024)" />
-              <input type="email" class="req-input" id="reqEmail" required placeholder="Registered Email" />
+              <input type="text" class="req-input" id="reqAccountId" required placeholder="Account ID (optional if guest)" />
+              <input type="email" class="req-input" id="reqEmail" required placeholder="Contact Email" />
               <select class="req-select" id="reqCategory">
-                <option value="Deposit / TxHash">Deposit / TxHash</option>
-                <option value="Withdrawal / 6-Digit PIN">Withdrawal / 6-Digit PIN</option>
-                <option value="KYC & Verification">KYC &amp; Verification</option>
-                <option value="2FA / Account Security">2FA / Account Security</option>
+                <option value="General Query">General Query</option>
+                <option value="Account & Login">Account &amp; Login</option>
                 <option value="Referral & Leaderboard">Referral &amp; Leaderboard</option>
-                <option value="Legal / Policy Inquiry">Legal / Policy Inquiry</option>
+                <option value="Policy / Legal Question">Policy / Legal Question</option>
+                <option value="Website / UI Feedback">Website / UI Feedback</option>
               </select>
-              <input type="text" class="req-input" id="reqTxHash" placeholder="TxHash / UTR (optional)" />
-              <textarea class="req-textarea" id="reqMessage" required placeholder="Describe your issue with network and timestamp (do not include passwords, OTPs, or PINs)."></textarea>
+              <input type="text" class="req-input" id="reqRefId" placeholder="Reference ID (optional)" />
+              <textarea class="req-textarea" id="reqMessage" required placeholder="Write your general question or feedback here..."></textarea>
             </div>
+            <p class="req-note">Security Notice: Never share passwords, OTPs, 6-digit withdrawal PINs, or seed phrases.</p>
             <div class="req-actions">
-              <button type="submit" class="btn btn-gold btn-sm">Submit Request →</button>
+              <button type="submit" class="btn btn-gold btn-sm">Submit General Query →</button>
               <span class="req-status" id="reqStatusMsg"></span>
             </div>
           </form>
@@ -761,7 +771,6 @@
   </div>
 
   <script>
-    // Central Admin-Ready Config (Change brand/email here once domain is ready)
     window.SITE_CONFIG = Object.assign({
       brand: { nameHtml: 'BRAND<span>365</span>', plainName: 'BRAND365', logoText: 'B', homeUrl: '#sec-01' },
       support: { email: 'support@yourdomain.com', url: 'mailto:support@yourdomain.com' },
@@ -784,11 +793,24 @@
       });
     })(window.SITE_CONFIG);
 
-    // Drawer Controls + Escape Key
+    // Drawer Controls + Focus Return
     const drawer = document.getElementById('rightDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
-    const toggleDrawer = (show) => { drawer.classList.toggle('open', show); backdrop.classList.toggle('open', show); };
-    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    const openDrawerBtn = document.getElementById('openDrawer');
+    let lastFocusTrigger = null;
+
+    const toggleDrawer = (show) => {
+      drawer.classList.toggle('open', show);
+      backdrop.classList.toggle('open', show);
+      if (show) {
+        lastFocusTrigger = document.activeElement;
+        document.getElementById('closeDrawer').focus();
+      } else if (lastFocusTrigger) {
+        lastFocusTrigger.focus();
+        lastFocusTrigger = null;
+      }
+    };
+    openDrawerBtn.addEventListener('click', () => toggleDrawer(true));
     document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
     backdrop.addEventListener('click', () => toggleDrawer(false));
     document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
@@ -805,7 +827,7 @@
     }, { threshold: 0.35 });
     document.querySelectorAll('section[data-scene]').forEach(sec => bgObserver.observe(sec));
 
-    // 11 PDF Categories + 100 Cleaned FAQs
+    // 11 Categories + 100 Cleaned FAQs
     const faqCategories = [
       { id: 'all', label: 'All Topics' },
       { id: 'general', label: 'General & Platform Basics' },
@@ -820,7 +842,6 @@
       { id: 'mgmt', label: 'Account Management, Legal, Taxes & Support' },
       { id: 'extra', label: 'Extra Coverage: Plans, Networks, Audits & Disputes' }
     ];
-
     const catLabelMap = Object.fromEntries(faqCategories.map(c => [c.id, c.label]));
 
     const faqData = [
@@ -942,7 +963,6 @@
         return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')"><span class="c-title">${c.label}</span><span class="c-count">${count} Questions</span></button>`;
       }).join('');
     }
-
     function selectFaqCat(catId) { currentCat = catId; currentPage = 1; renderCatCards(); renderFaqList(); }
 
     function renderFaqList() {
@@ -963,37 +983,30 @@
         return;
       }
 
+      const isMobile = window.innerWidth < 640;
       listContainer.innerHTML = slice.map((item, idx) => {
         const isOpen = idx === 0;
-        const globalIndex = faqData.indexOf(item) + 1;
-        const num = String(globalIndex).padStart(2, '0');
+        const num = String(faqData.indexOf(item) + 1).padStart(2, '0');
+        const catText = catLabelMap[item.cat];
+        if (isMobile) {
+          return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
+            <td class="faq-row-meta">
+              <span class="q-num">${num}</span>
+              <span class="cat-pill">${catText}</span>
+              <button type="button" class="faq-q-btn" style="margin-top:6px;" aria-expanded="${isOpen}"><span>${item.q}</span><span class="q-toggle" aria-hidden="true"></span></button>
+              <div class="faq-a-body">${item.a}</div>
+            </td>
+          </tr>`;
+        }
         return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
-          <td class="faq-row-meta"><span class="q-num">${num}</span><span class="cat-pill" style="display:none;">${catLabelMap[item.cat]}</span></td>
-          <td style="display:none;"></td>
+          <td><span class="q-num">${num}</span></td>
+          <td><span class="cat-pill">${catText}</span></td>
           <td>
-            <button type="button" class="faq-q-btn" aria-expanded="${isOpen}">
-              <span>${item.q}</span>
-              <span class="q-toggle" aria-hidden="true"></span>
-            </button>
+            <button type="button" class="faq-q-btn" aria-expanded="${isOpen}"><span>${item.q}</span><span class="q-toggle" aria-hidden="true"></span></button>
             <div class="faq-a-body">${item.a}</div>
           </td>
         </tr>`;
       }).join('');
-
-      // Restore desktop category column on >=640px
-      const isMobile = window.innerWidth < 640;
-      listContainer.querySelectorAll('.faq-row-card').forEach((row, i) => {
-        const item = slice[i];
-        const tds = row.querySelectorAll('td');
-        if (!isMobile) {
-          tds[0].innerHTML = `<span class="q-num">${String(faqData.indexOf(item) + 1).padStart(2, '0')}</span>`;
-          tds[1].style.display = '';
-          tds[1].innerHTML = `<span class="cat-pill">${catLabelMap[item.cat]}</span>`;
-        } else {
-          tds[0].innerHTML = `<span class="q-num">${String(faqData.indexOf(item) + 1).padStart(2, '0')}</span><span class="cat-pill" style="display:inline-block;">${catLabelMap[item.cat]}</span>`;
-          tds[1].style.display = 'none';
-        }
-      });
 
       pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length}`;
       let btns = '';
@@ -1016,65 +1029,78 @@
     renderCatCards();
     renderFaqList();
 
-    // 15 Legal & Trust Pages (Expanded content from legal package)
+    // 15 Legal & Trust Pages (About Us & Vision & Mission separated; 404 removed; 50/50 split)
     const legalPagesList = [
       { key: 'privacy', file: 'privacy-policy.html', title: 'Privacy Policy', sections: [
-        { h: 'Categories of Information', p: 'We collect account and contact data (email, mobile, preferences), authentication/security telemetry (timestamps, IP, device/browser, session logs), KYC/AML records where applicable, transaction/support metadata (ticket IDs, TxHashes, screenshots), and technical diagnostics.' },
-        { h: 'Purposes, Retention & Rights', p: 'Processed to authenticate users, maintain dashboard state, prevent fraud, deliver requested support, and meet statutory retention duties. Subject to verification and legal exemptions, users may request access, correction, or deletion.' }
+        { h: 'Categories of Information', p: 'We collect account and contact details (email, mobile, country code, UI preferences), authentication telemetry (timestamps, IP, device/browser, session logs), KYC/AML verification records where applicable, transaction/support metadata, and technical diagnostics.' },
+        { h: 'Purposes, Retention & Rights', p: 'Information is processed to authenticate sessions, maintain dashboard state, prevent abuse, respond to inquiries, and satisfy statutory duties. Personal data is not sold to ad brokers. Verified access, correction, or deletion requests are honored subject to legal exemptions.' }
       ]},
       { key: 'terms', file: 'terms.html', title: 'Terms & Conditions', sections: [
-        { h: 'Eligibility & Account Integrity', p: 'Users must be of legal age and maintain only one verified account unless authorized in writing. Sharing credentials, transferring accounts, or unauthorized bots are prohibited.' },
-        { h: 'Prohibitions, Suspension & Liability', p: 'Fraud, AML/TF violations, manipulation, phishing, scraping, or security bypass attempts can trigger suspension or freeze. Liability is limited to the maximum extent permitted by applicable law.' }
+        { h: 'Eligibility & Single Account Integrity', p: 'Users must meet legal age requirements and maintain one verified account unless explicitly authorized. Credential sharing, account transfers, and unauthorized automation are strictly prohibited.' },
+        { h: 'Enforcement & Liability Limits', p: 'Fraud, AML/TF breaches, phishing, scraping, or security bypasses can result in suspension or freeze. Liability is limited to the maximum extent permitted by applicable law.' }
       ]},
       { key: 'risk', file: 'risk-disclosure.html', title: 'Risk Disclosure', sections: [
-        { h: 'Market, Network & Custody Risks', p: 'Digital assets carry high volatility, liquidity shifts, network congestion, forks, reorgs, irreversible transfers, unsupported tokens, missing tags/memos, and cyber/phishing risks.' },
-        { h: 'No Guarantees', p: 'No fixed, assured, guaranteed, or risk-free returns are promised. Allocations are at your own discretion and risk.' }
+        { h: 'Market, Network & Custody Risks', p: 'Digital assets carry high volatility, liquidity shifts, congestion, forks, reorgs, irreversible transfers, unsupported tokens, missing tags/memos, and cyber/phishing threats.' },
+        { h: 'No Guaranteed Returns', p: 'Nothing on this platform constitutes investment advice or guarantees fixed, assured, or risk-free returns.' }
       ]},
       { key: 'refund', file: 'refund-policy.html', title: 'Refund & Cancellation Policy', sections: [
-        { h: 'Irreversibility & Cancellations', p: 'Confirmed on-chain transfers cannot be reversed or refunded. Withdrawals may be cancelled only while strictly pending prior to processing or network broadcast.' },
-        { h: 'Fees & Chargebacks', p: 'Network gas and disclosed charges are non-refundable once incurred. External chargebacks or reversals may trigger compliance holds and review.' }
+        { h: 'On-Chain Irreversibility', p: 'Confirmed blockchain transfers are irreversible and cannot be recalled or refunded. Pending withdrawal requests may be cancelled only prior to processing or broadcast.' },
+        { h: 'Fees & Chargebacks', p: 'Network gas and disclosed charges are non-refundable once incurred. Chargebacks or reversals may trigger compliance holds and review.' }
       ]},
       { key: 'cookie', file: 'cookie-policy.html', title: 'Cookie Policy', sections: [
-        { h: 'Storage Categories', p: 'Strictly necessary storage supports auth, sessions, and security; functional storage remembers UI preferences; diagnostics help detect errors and caching issues.' },
-        { h: 'Controls', p: 'Blocking strictly necessary cookies or local storage can prevent sign-in or degrade dashboard features.' }
+        { h: 'Storage Categories', p: 'Strictly necessary storage supports auth, session integrity, and CSRF protection; functional storage remembers preferences; diagnostics help detect errors and cache issues.' },
+        { h: 'User Controls', p: 'Blocking strictly necessary cookies or local storage can prevent login, 2FA persistence, or dashboard functionality.' }
       ]},
       { key: 'kyc', file: 'kyc-aml-policy.html', title: 'KYC & AML Policy', sections: [
-        { h: 'Verification & Review', p: 'Government ID, proof of address, liveness checks, or source-of-funds explanations may be required. Blurry, cropped, expired, or mismatched submissions can be rejected.' },
-        { h: 'Enhanced Due Diligence', p: 'Unusual or large transactions and risk matches can trigger enhanced due diligence, holds, or restrictions.' }
+        { h: 'Verification & Review', p: 'Government ID, proof of address, liveness checks, and source-of-funds disclosures may be required. Blurry, cropped, expired, or mismatched documents can be rejected.' },
+        { h: 'Enhanced Due Diligence', p: 'Unusual activity, sanctions/risk flags, or large movements may trigger enhanced due diligence, holds, or reporting.' }
       ]},
       { key: 'tax', file: 'tax-tds-notice.html', title: 'Tax & TDS Notice', sections: [
-        { h: 'User Responsibility', p: 'Tracking transactions, reporting gains or losses, and meeting income tax, withholding, or TDS duties remain solely the user responsibility under local law.' }
+        { h: 'Independent User Responsibility', p: 'Record-keeping, gains/losses reporting, and local income tax, withholding, or TDS obligations remain solely the user responsibility.' }
       ]},
       { key: 'referral', file: 'referral-terms.html', title: 'Referral & Leaderboard Terms', sections: [
-        { h: 'Attribution & Cycles', p: 'Multi-level commissions and weekly leaderboard rankings require qualifying verified activity and pass audit checks.' },
-        { h: 'Anti-Abuse', p: 'Fake accounts, self-referrals, emulators, or manipulation forfeit rewards and may result in suspension.' }
+        { h: 'Attribution & Cycles', p: 'Multi-level commissions and weekly leaderboard rankings depend on qualifying verified activity and post-cycle audits.' },
+        { h: 'Anti-Abuse Rules', p: 'Self-referrals, duplicate accounts, emulators, or manipulation forfeit rewards and may trigger suspension.' }
       ]},
       { key: 'wallet', file: 'wallet-security-notice.html', title: 'Wallet & Custody Notice', sections: [
-        { h: 'Custody Boundaries', p: 'Platform-managed balances follow system controls, while self-custody places private keys and seed phrases solely on the user.' },
-        { h: 'Loss Warnings', p: 'Incompatible networks, missing memos/tags, or unsupported tokens can cause permanent, unrecoverable loss.' }
+        { h: 'Custody Boundaries', p: 'Platform-managed balances follow system access controls; self-custody places private keys and seed phrases solely under user control.' },
+        { h: 'Loss Warnings', p: 'Incompatible chains, missing memos/tags, or unsupported tokens can cause permanent loss. We never ask for seed phrases or private keys.' }
       ]},
       { key: 'contact', file: 'contact.html', title: 'Contact & Support', sections: [
-        { h: 'Official Ticket Format', p: 'Send Account ID, masked email, TxHash, network, UTC/IST timestamp, amount, and screenshots. Never attach private keys, seed phrases, passwords, OTPs, or 6-digit PINs.' }
+        { h: 'Official Intake', p: 'Submit general queries via the footer help desk or SITE_CONFIG support email. Include Account ID (if applicable), masked email, reference ID, and clear context.' },
+        { h: 'Prohibited Disclosures', p: 'Never send passwords, OTPs, 6-digit withdrawal PINs, backup codes, or seed phrases.' }
       ]},
       { key: 'dispute', file: 'dispute-resolution.html', title: 'Dispute & Grievance Policy', sections: [
-        { h: 'Tier 1 & Tier 2 Escalation', p: 'Start with Tier 1 support; if a deposit, withdrawal hold, or KYC dispute remains unresolved, escalate with your original ticket ID for Tier 2 review.' }
+        { h: 'Tier 1 & Tier 2 Escalation', p: 'Start with Tier 1 support; unresolved account, verification, or policy disputes may escalate with the original ticket ID for Tier 2 review.' }
       ]},
       { key: 'security', file: 'security-advisory.html', title: 'Anti-Phishing & Security Advisory', sections: [
-        { h: 'Safe Habits', p: 'Verify the exact domain before login, enable 2FA and 6-digit PIN, and reject any request for seed phrases, OTPs, or remote screen-sharing tools.' }
+        { h: 'Safe Habits', p: 'Verify the exact domain before signing in, maintain authenticator 2FA and your 6-digit withdrawal PIN, and reject remote screen-sharing or DM requests.' }
       ]},
       { key: 'faq', file: 'faq.html', title: 'FAQ / Help Center', sections: [
-        { h: 'Help Directory', p: 'Use Section 08 above to search and filter all 100 cleaned questions across 11 categories.' }
+        { h: '100-Question Directory', p: 'Use Section 08 above to search and filter all 100 cleaned FAQs across 11 categories. All answers remain subordinate to core legal disclosures.' }
       ]},
-      { key: 'about', file: 'about.html', title: 'About / Vision & Mission', sections: [
-        { h: 'Three Operational Pillars', p: 'Clear documentation, layered security (2FA + 6-digit withdrawal PIN), and centralized SITE_CONFIG governance without guaranteed-return claims.' }
+      { key: 'about', file: 'about.html', title: 'About Us', sections: [
+        { h: 'Who We Are', p: 'BRAND365 is a structured digital asset and account-management ecosystem designed for users who prioritize clarity, operational accountability, and layered security over noise and exaggerated claims. Every account action, balance state, verification step, and compliance notice is structured to stay legible before time or capital is committed.' },
+        { h: 'What This Platform Is — and Is Not', p: 'BRAND365 is a software and workflow interface for digital asset participation and account organization. It is not a licensed commercial bank, deposit-insured savings institution, registered investment advisor, or guarantor of fixed or risk-free returns.' },
+        { h: 'Core Architecture & Operational Principles', p: 'Governed centrally via SITE_CONFIG for consistent endpoints and metadata; explicit state visibility for balances, pending reviews, and confirmations; layered authorization combining 2FA and a 6-digit withdrawal PIN; and audit-ready references for faster reconciliation.' },
+        { h: 'User Journey & Governance', p: 'Users progress through onboarding, security hardening, verified funding, activity tracking, and controlled withdrawals under ongoing AML/KYC, anti-phishing, and Tier 1/Tier 2 escalation standards.' }
       ]},
-      { key: 'status404', file: '404.html', title: '404 / Status Notice', sections: [
-        { h: 'Fallback Routing', p: 'If a page is missing or under maintenance, return to the home page, dashboard, or footer legal hub.' }
+      { key: 'vision', file: 'vision-mission.html', title: 'Vision & Mission', sections: [
+        { h: 'Our Vision', p: 'To set a higher standard for everyday digital asset platforms where clarity, security hygiene, and verifiable accountability are the default—surviving stress through transparent rules, honest status signals, and disciplined separation between market risk and operations.' },
+        { h: 'Our Mission', p: 'Deliver a resilient mobile-first and desktop-consistent workspace built on four commitments: radical readability in high-stakes flows, defense-in-depth account protection, rule-bound referral and leaderboard mechanics, and auditable Tier 1 to Tier 2 operations.' },
+        { h: 'Strategic Pillars & Roadmap', p: 'Zero-illusion transparency, mobile-first ergonomics without compromise, shared security responsibility, and sustainable compliance readiness—supported by stronger reconciliation tooling, granular session controls, and multi-channel SITE_CONFIG governance.' }
       ]}
     ];
 
     const legalMap = Object.fromEntries(legalPagesList.map(p => [p.key, p]));
-    document.getElementById('legalRowsContainer').innerHTML = legalPagesList.map(p => `
+    const leftCount = Math.ceil(legalPagesList.length / 2); // 8 left, 7 right (50/50 split)
+    document.getElementById('legalColLeft').innerHTML = legalPagesList.slice(0, leftCount).map(p => `
+      <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
+        <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
+        <span style="color:var(--gold-light); font-weight:800;">›</span>
+      </button>
+    `).join('');
+    document.getElementById('legalColRight').innerHTML = legalPagesList.slice(leftCount).map(p => `
       <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
         <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
         <span style="color:var(--gold-light); font-weight:800;">›</span>
@@ -1084,32 +1110,35 @@
     const modal = document.getElementById('policyModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
+    let lastModalTrigger = null;
 
     function openPolicy(key) {
       const doc = legalMap[key];
       if (!doc) return;
+      lastModalTrigger = document.activeElement;
       modalTitle.textContent = doc.title;
       modalBody.innerHTML =
         `<p style="font-size:11.5px; color:#94a3b8;">${doc.file} • Last Updated: 2026</p>` +
         doc.sections.map(s => `<h4>${s.h}</h4><p>${s.p}</p>`).join('') +
         `<p style="font-size:12px; color:#2dd4bf; margin-top:14px;">Support Contact: ${window.SITE_CONFIG.support.email}</p>`;
       modal.classList.add('active');
+      document.getElementById('closePolicyBtn').focus();
     }
 
-    function closePolicy() { modal.classList.remove('active'); }
+    function closePolicy() {
+      modal.classList.remove('active');
+      if (lastModalTrigger) { lastModalTrigger.focus(); lastModalTrigger = null; }
+    }
     modal.addEventListener('click', (e) => { if (e.target === modal) closePolicy(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); closeRequestBox(); }
-    });
 
-    // Submit a Request Box Toggle & Submission
+    // General Query Request Box Toggle & Submission
     const requestBox = document.getElementById('requestDrawerBox');
     const toggleRequestBtn = document.getElementById('toggleRequestBtn');
     function openRequestBox() {
       requestBox.classList.add('open');
       toggleRequestBtn.setAttribute('aria-expanded', 'true');
       requestBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      document.getElementById('reqAccountId').focus();
+      document.getElementById('reqEmail').focus();
     }
     function closeRequestBox() {
       requestBox.classList.remove('open');
@@ -1121,12 +1150,15 @@
     });
     document.getElementById('closeRequestBtn').addEventListener('click', closeRequestBox);
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); closeRequestBox(); }
+    });
+
     document.getElementById('supportRequestForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const accId = document.getElementById('reqAccountId').value.trim();
       const cat = document.getElementById('reqCategory').value;
-      const ticketId = 'TKT-' + Math.floor(100000 + Math.random() * 900000);
-      document.getElementById('reqStatusMsg').textContent = `Request logged (${ticketId}) for ${accId} under ${cat}. Send details to ${window.SITE_CONFIG.support.email} if email routing is required.`;
+      const ticketId = 'QRY-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('reqStatusMsg').textContent = `General query prepared (${ticketId}) under ${cat}. Send via ${window.SITE_CONFIG.support.email} if email dispatch is required.`;
       e.target.reset();
     });
 
